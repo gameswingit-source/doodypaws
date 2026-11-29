@@ -263,7 +263,7 @@ def write(path, text):
     if path.endswith("/"):
         target = target / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------- pages
