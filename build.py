@@ -368,6 +368,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
 {head_extras()}
 {ld}
