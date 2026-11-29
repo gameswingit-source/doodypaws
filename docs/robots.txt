@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gameswingit-source.github.io/doodypaws/sitemap.xml
+Sitemap: https://doodypaws.com/sitemap.xml

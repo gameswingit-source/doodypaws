@@ -1,6 +1,6 @@
 {
-  "built": "2026-11-28T20:01:34",
-  "base_url": "https://gameswingit-source.github.io/doodypaws",
+  "built": "2026-11-28T20:11:55",
+  "base_url": "https://doodypaws.com",
   "guides": [
     {
       "slug": "how-to-dispose-of-dog-poop",
@@ -8,7 +8,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1595,
+      "words": 1574,
       "affiliate_links": 1
     },
     {
@@ -21,6 +21,15 @@
       "affiliate_links": 0
     },
     {
+      "slug": "pooper-scooper-service-cost",
+      "title": "How Much Does a Pooper Scooper Service Cost? (And Is It Worth It?)",
+      "category": "Services",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1467,
+      "affiliate_links": 0
+    },
+    {
       "slug": "dog-poop-color-chart",
       "title": "Dog Poop Color Chart: What Your Dog's Poop Is Telling You",
       "category": "Health",
@@ -28,6 +37,24 @@
       "updated": "2026-11-29",
       "words": 1696,
       "affiliate_links": 0
+    },
+    {
+      "slug": "best-pooper-scooper-tools",
+      "title": "Best Pooper Scooper Tools for Grass, Gravel and Snow",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1787,
+      "affiliate_links": 6
+    },
+    {
+      "slug": "best-dog-poop-bags",
+      "title": "Best Dog Poop Bags: Compostable vs. Biodegradable vs. Plastic",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1935,
+      "affiliate_links": 6
     }
   ]
 }
