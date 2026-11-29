@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+"""Build the Doody Paws static site into docs/ (served by GitHub Pages).
+
+Usage:
+  python build.py                      # production build for doodypaws.com
+  python build.py --preview URL        # build for a preview URL such as
+                                       # https://user.github.io/doodypaws
+Content lives in content/guides/*.html and content/pages/*.html. Each file
+starts with a <!--meta {json} --> comment followed by an HTML fragment.
+Affiliate links are written as {{aff:key}} and resolved from data/links.*.json.
+Settings (Amazon tag, GA4 id, AdSense id...) live in config.json.
+"""
+import datetime
+import hashlib
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "docs"
+CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+if "--preview" in sys.argv:
+    preview = sys.argv[sys.argv.index("--preview") + 1].rstrip("/")
+    CFG["base_url"] = preview
+    CFG["base_path"] = urlparse(preview).path.rstrip("/")
+    CFG["custom_domain"] = ""
+
+BASE_URL = CFG["base_url"].rstrip("/")
+BASE_PATH = CFG.get("base_path", "").rstrip("/")
+SITE = CFG["site_name"]
+CATEGORIES = [
+    ("Health", "health", "What your dog's poop says about their health, and when to call the vet."),
+    ("Yard", "yard", "Cleanup schedules, disposal and keeping a poop-free lawn."),
+    ("Gear", "gear", "Bags, scoopers and tools worth buying, and what to skip."),
+    ("Services", "services", "Pooper scooper services: what they cost and how to pick one."),
+]
+CAT_SLUG = {name: slug for name, slug, _ in CATEGORIES}
+ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "table", "thead",
+                "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code"}
+META_RE = re.compile(r"^\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
+AFF_RE = re.compile(r"\{\{aff:([a-z0-9-]+)\}\}")
+H2_RE = re.compile(r"<h2>(.*?)</h2>", re.S)
+TAG_RE = re.compile(r"<\s*([a-zA-Z0-9]+)")
+WARNINGS = []
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def strip_tags(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def fmt_date(d):
+    return datetime.date.fromisoformat(d).strftime("%b %d, %Y").replace(" 0", " ")
+
+
+# ---------------------------------------------------------------- content
+def read_meta_file(f):
+    raw = f.read_text(encoding="utf-8")
+    m = META_RE.match(raw)
+    if not m:
+        sys.exit(f"{f.name}: missing <!--meta {{...}} --> header")
+    meta = json.loads(m.group(1))
+    meta["slug"] = f.stem
+    meta["body"] = raw[m.end():].strip()
+    return meta
+
+
+def load_guides():
+    guides = []
+    for f in sorted((ROOT / "content" / "guides").glob("*.html")):
+        g = read_meta_file(f)
+        for key in ("title", "description", "summary", "category", "date"):
+            if key not in g:
+                sys.exit(f"{f.name}: meta is missing '{key}'")
+        if g["category"] not in CAT_SLUG:
+            sys.exit(f"{f.name}: unknown category {g['category']}")
+        if g.get("draft"):
+            continue
+        g.setdefault("updated", g["date"])
+        g.setdefault("reading_minutes", max(3, round(len(strip_tags(g["body"]).split()) / 230)))
+        guides.append(g)
+    guides.sort(key=lambda g: (g["date"], g["title"]), reverse=True)
+    return guides
+
+
+def load_links():
+    links = {}
+    for f in sorted((ROOT / "data").glob("links.*.json")):
+        for k, v in json.loads(f.read_text(encoding="utf-8")).items():
+            if k in links and links[k]["url"] != v["url"]:
+                WARNINGS.append(f"duplicate affiliate key '{k}' in {f.name}")
+            links[k] = v
+    return links
+
+
+def tag_url(url):
+    tag = CFG.get("amazon_tag")
+    p = urlparse(url)
+    if not tag or "amazon." not in p.netloc:
+        return url
+    q = [(k, v) for k, v in parse_qsl(p.query) if k != "tag"] + [("tag", tag)]
+    return urlunparse(p._replace(query=urlencode(q)))
+
+
+def prepare_body(g, links):
+    body = g["body"]
+
+    def aff(m):
+        k = m.group(1)
+        if k not in links:
+            sys.exit(f"{g['slug']}: unknown affiliate key '{k}' (add it to data/links.*.json)")
+        return esc(tag_url(links[k]["url"]))
+
+    body = AFF_RE.sub(aff, body)
+    for tag in set(t.lower() for t in TAG_RE.findall(body)):
+        if tag not in ALLOWED_TAGS:
+            WARNINGS.append(f"{g['slug']}: unexpected <{tag}> tag")
+    toc, seen = [], set()
+
+    def h2(m):
+        text = m.group(1)
+        base = re.sub(r"[^a-z0-9]+", "-", strip_tags(text).lower()).strip("-") or "section"
+        i, n = base, 2
+        while i in seen:
+            i, n = f"{base}-{n}", n + 1
+        seen.add(i)
+        toc.append((i, strip_tags(text)))
+        return f'<h2 id="{i}">{text}</h2>'
+
+    body = H2_RE.sub(h2, body)
+    body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    return body, toc
+
+
+# ---------------------------------------------------------------- layout
+ICONS = {
+    "health": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "yard": '<path d="M4 20h16M7 20c0-5 1-9 5-12M12 20c0-4 2-7 6-9M9 20c-1-3-3-5-5-6"/>',
+    "gear": '<path d="M7 8h10l-1 12H8L7 8zM9 8a3 3 0 0 1 6 0"/>',
+    "services": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
+}
+
+
+def icon(slug):
+    return (f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[slug]}</svg>')
+
+
+PAW = ('<svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor">'
+       '<ellipse cx="18" cy="22" rx="6" ry="8"/><ellipse cx="30" cy="14" rx="6" ry="8"/>'
+       '<ellipse cx="44" cy="16" rx="6" ry="8"/><ellipse cx="53" cy="29" rx="5.5" ry="7.5" transform="rotate(20 53 29)"/>'
+       '<path d="M33 30c-9 0-17 9-17 17 0 6 5 9 10 8 3-.6 5-2 7-2s4 1.4 7 2c5 1 10-2 10-8 0-8-8-17-17-17z"/></g></svg>')
+
+with open(ROOT / "static" / "style.css", "rb") as fh:
+    CSS_VER = hashlib.md5(fh.read()).hexdigest()[:8]
+
+
+def head_extras():
+    out = []
+    if CFG.get("google_site_verification"):
+        out.append(f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">')
+    if CFG.get("ga4_id"):
+        gid = esc(CFG["ga4_id"])
+        out.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>')
+        out.append("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                   f"gtag('js',new Date());gtag('config','{gid}');"
+                   "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~=\"sponsored\"]');"
+                   "if(a){gtag('event','affiliate_click',{link_url:a.href,link_text:a.textContent.trim().slice(0,80)});}});</script>")
+    if CFG.get("adsense_client"):
+        out.append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
+                   f'{esc(CFG["adsense_client"])}" crossorigin="anonymous"></script>')
+    return "\n".join(out)
+
+
+def disclosure_line():
+    if CFG.get("amazon_tag"):
+        return "As an Amazon Associate, Doody Paws earns from qualifying purchases."
+    return "Some links on Doody Paws may earn us a commission, at no extra cost to you."
+
+
+def page(path, title, description, main, *, og_type="website", jsonld=None, noindex=False, body_class=""):
+    url = BASE_URL + path
+    full_title = f"{title} | {SITE}" if title != SITE else f"{SITE}: {CFG['tagline']}"
+    ld = ""
+    if jsonld:
+        ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    nav = "".join(f'<a href="/guides/#{s}">{n}</a>' for n, s, _ in CATEGORIES)
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(url)}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta property="og:site_name" content="{esc(SITE)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:image" content="{BASE_URL}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2e6b4f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="/feed.xml">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
+{head_extras()}
+{ld}
+</head>
+<body class="{body_class}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">{PAW}<span>Doody Paws</span></a>
+    <nav class="nav" aria-label="Topics">{nav}<a class="nav-all" href="/guides/">All guides</a></nav>
+  </div>
+</header>
+<main id="main">
+{main}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand brand-small" href="/">{PAW}<span>Doody Paws</span></a>
+      <p class="muted">{esc(CFG['tagline'])}. Researched guides for dog owners who'd rather not step in it.</p>
+    </div>
+    <nav class="footer-links" aria-label="Site">
+      <a href="/guides/">All guides</a><a href="/about/">About</a>
+      <a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+  <div class="wrap fine">
+    <p>{disclosure_line()} Doody Paws is not a veterinary service; for health concerns, call your vet.</p>
+    <p>&copy; {datetime.date.today().year} Doody Paws</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+    if BASE_PATH:
+        doc = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{BASE_PATH}/', doc)
+    return doc
+
+
+def card(g):
+    s = CAT_SLUG[g["category"]]
+    return (f'<a class="card" href="/guides/{g["slug"]}/"><span class="tag tag-{s}">{esc(g["category"])}</span>'
+            f'<h3>{esc(g["title"])}</h3><p>{esc(g["summary"])}</p>'
+            f'<span class="card-meta">{g["reading_minutes"]} min read</span></a>')
+
+
+def write(path, text):
+    target = OUT / path.lstrip("/")
+    if path.endswith("/"):
+        target = target / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- pages
+def org_ld():
+    return {"@type": "Organization", "name": SITE, "url": BASE_URL + "/",
+            "logo": {"@type": "ImageObject", "url": BASE_URL + "/assets/logo-512.png"}}
+
+
+def build_home(guides):
+    tiles = "".join(
+        f'<a class="tile tile-{s}" href="/guides/#{s}">{icon(s)}<h3>{n}</h3><p>{esc(d)}</p></a>'
+        for n, s, d in CATEGORIES)
+    featured = next((g for g in guides if g["slug"] == "dog-poop-color-chart"), guides[0] if guides else None)
+    feat_html = ""
+    if featured:
+        feat_html = f"""<section class="wrap feature">
+  <div><span class="eyebrow">Most useful page on the site</span>
+  <h2>{esc(featured['title'])}</h2><p>{esc(featured['summary'])}</p>
+  <a class="btn" href="/guides/{featured['slug']}/">Read the guide</a></div>
+  <div class="swatches" aria-hidden="true">
+    <span style="--c:#6b4a2b">Normal</span><span style="--c:#1f1a17">Black</span><span style="--c:#b8322a">Red</span>
+    <span style="--c:#d9a53f">Yellow</span><span style="--c:#4f7a3a">Green</span><span style="--c:#9a9a92">Grey</span>
+  </div>
+</section>"""
+    cards = "".join(card(g) for g in guides[:6])
+    main = f"""<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>The no-nonsense guide to dog poop.</h1>
+      <p class="lede">What it says about your dog's health, how to keep your yard clean, and the gear and services that make the job easier.</p>
+      <div class="actions"><a class="btn" href="/guides/dog-poop-color-chart/">Check the poop color chart</a>
+      <a class="btn btn-ghost" href="/guides/">Browse all guides</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">{PAW}</div>
+  </div>
+</section>
+<section class="wrap tiles">{tiles}</section>
+{feat_html}
+<section class="wrap">
+  <div class="section-head"><h2>Latest guides</h2><a href="/guides/">See all</a></div>
+  <div class="cards">{cards}</div>
+</section>
+<section class="wrap promise">
+  <h2>How we write these guides</h2>
+  <p>Every guide is researched from veterinary, public-health and environmental sources, which we list at the bottom of the page. We never claim to have tested a product we haven't, and we'll always tell you when it's time to call a vet instead of reading a website.</p>
+  <a href="/about/">More about Doody Paws</a>
+</section>"""
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE_URL + "/"},
+          {"@context": "https://schema.org", **org_ld()}]
+    write("/", page("/", SITE, "Practical, researched guides to dog poop: the color chart, yard cleanup, disposal, "
+                    "the best bags and scoopers, and what pooper scooper services cost.", main, jsonld=ld,
+                    body_class="home"))
+
+
+def build_guides_index(guides):
+    sections = []
+    for name, s, desc in CATEGORIES:
+        items = [g for g in guides if g["category"] == name]
+        inner = "".join(card(g) for g in items) or '<p class="muted">New guides coming soon.</p>'
+        sections.append(f'<section class="cat" id="{s}"><div class="cat-head">{icon(s)}<div><h2>{name}</h2>'
+                        f'<p class="muted">{esc(desc)}</p></div></div><div class="cards">{inner}</div></section>')
+    main = f"""<div class="wrap page-head"><h1>All guides</h1>
+<p class="lede">{len(guides)} guides on dog health, yard cleanup, gear and services.</p></div>
+<div class="wrap">{''.join(sections)}</div>"""
+    write("/guides/", page("/guides/", "All guides", "Every Doody Paws guide: dog poop health, yard cleanup, "
+                           "disposal, bags, scoopers and pooper scooper services.", main))
+
+
+def build_guide(g, guides, links):
+    body, toc = prepare_body(g, links)
+    s = CAT_SLUG[g["category"]]
+    related = [x for x in guides if x["category"] == g["category"] and x["slug"] != g["slug"]]
+    related += [x for x in guides if x["category"] != g["category"]]
+    toc_html = ""
+    if len(toc) >= 3:
+        toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>'
+                    + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + "</ol></nav>")
+    updated = "" if g["updated"] == g["date"] else f' &middot; Updated {fmt_date(g["updated"])}'
+    main = f"""<article class="wrap article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <a href="/guides/#{s}">{g['category']}</a></nav>
+  <header class="article-head">
+    <span class="tag tag-{s}">{g['category']}</span>
+    <h1>{esc(g['title'])}</h1>
+    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(g['date'])}{updated} &middot; {g['reading_minutes']} min read</p>
+  </header>
+  <div class="article-grid">
+    <div class="prose">{body}</div>
+    <aside class="side">{toc_html}</aside>
+  </div>
+</article>
+<section class="wrap related"><h2>Keep reading</h2><div class="cards">{''.join(card(x) for x in related[:3])}</div></section>"""
+    path = f"/guides/{g['slug']}/"
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
+           "description": g["description"], "datePublished": g["date"], "dateModified": g["updated"],
+           "mainEntityOfPage": BASE_URL + path, "author": {"@type": "Organization", "name": "Doody Paws"},
+           "publisher": org_ld(), "image": BASE_URL + "/assets/og.png"},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE_URL + "/guides/"},
+              {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE_URL + path}]}]
+    write(path, page(path, g["title"], g["description"], main, og_type="article", jsonld=ld))
+
+
+def build_pages():
+    subs = {
+        "{{disclosure_line}}": disclosure_line(),
+        "{{contact}}": (f'<a href="mailto:{esc(CFG["contact_email"])}">{esc(CFG["contact_email"])}</a>'
+                        if CFG.get("contact_email") else "our contact address (coming soon)"),
+        "{{today}}": fmt_date(datetime.date.today().isoformat()),
+    }
+    for f in sorted((ROOT / "content" / "pages").glob("*.html")):
+        p = read_meta_file(f)
+        body = p["body"]
+        for k, v in subs.items():
+            body = body.replace(k, v)
+        main = f'<article class="wrap article narrow"><h1>{esc(p["title"])}</h1><div class="prose">{body}</div></article>'
+        write(f"/{p['slug']}/", page(f"/{p['slug']}/", p["title"], p["description"], main))
+
+
+def build_extras(guides):
+    today = datetime.date.today().isoformat()
+    urls = [("/", today), ("/guides/", today)] + [(f"/guides/{g['slug']}/", g["updated"]) for g in guides]
+    urls += [(f"/{f.stem}/", today) for f in sorted((ROOT / "content" / "pages").glob("*.html"))]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"<url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
+    sm.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
+    items = "".join(
+        f"<item><title>{esc(g['title'])}</title><link>{BASE_URL}/guides/{g['slug']}/</link>"
+        f"<guid>{BASE_URL}/guides/{g['slug']}/</guid><description>{esc(g['summary'])}</description>"
+        f"<pubDate>{datetime.date.fromisoformat(g['date']).strftime('%a, %d %b %Y 12:00:00 +0000')}</pubDate></item>"
+        for g in guides[:20])
+    (OUT / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(SITE)}</title>'
+        f"<link>{BASE_URL}/</link><description>{esc(CFG['tagline'])}</description>{items}</channel></rss>",
+        encoding="utf-8")
+    main = """<div class="wrap page-head narrow"><h1>That page went missing.</h1>
+<p class="lede">Probably buried in the backyard. Try one of these instead:</p>
+<p><a class="btn" href="/guides/">Browse all guides</a> <a class="btn btn-ghost" href="/">Go home</a></p></div>"""
+    (OUT / "404.html").write_text(page("/404.html", "Page not found", "Page not found.", main, noindex=True),
+                                  encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    if CFG.get("custom_domain"):
+        (OUT / "CNAME").write_text(CFG["custom_domain"] + "\n", encoding="utf-8")
+    if CFG.get("adsense_client"):
+        pub = CFG["adsense_client"].replace("ca-", "")
+        (OUT / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "static", OUT / "assets")
+    shutil.copy(ROOT / "static" / "favicon.svg", OUT / "favicon.svg")
+    guides = load_guides()
+    links = load_links()
+    build_home(guides)
+    build_guides_index(guides)
+    for g in guides:
+        build_guide(g, guides, links)
+    build_pages()
+    build_extras(guides)
+    stats = {"built": datetime.datetime.now().isoformat(timespec="seconds"), "base_url": BASE_URL,
+             "guides": [{"slug": g["slug"], "title": g["title"], "category": g["category"], "date": g["date"],
+                         "updated": g["updated"], "words": len(strip_tags(g["body"]).split()),
+                         "affiliate_links": len(AFF_RE.findall(g["body"]))} for g in guides]}
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "build-stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    for w in WARNINGS:
+        print("WARNING:", w)
+    print(f"Built {len(guides)} guides into {OUT} for {BASE_URL}")
+
+
+if __name__ == "__main__":
+    main()
