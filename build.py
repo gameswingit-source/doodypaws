@@ -228,7 +228,7 @@ def prepare_body(g, links):
         body = ('<div class="callout"><p>Doody Paws may earn a commission if you buy through links on this page, '
                 'at no extra cost to you.</p></div>' + "\n") + body
     body = AFF_RE.sub(aff, body)
-    body = SHORT_RE.sub(r'<p class="short-answer"><strong></strong>', body, count=1)
+    body = SHORT_RE.sub(r'<p class="short-answer"><strong>\1</strong>', body, count=1)
     for tag in set(t.lower() for t in TAG_RE.findall(body)):
         if tag not in ALLOWED_TAGS:
             WARNINGS.append(f"{g['slug']}: unexpected <{tag}> tag")
@@ -317,7 +317,7 @@ def faq_ld(body):
             blocks.append(b)
         text = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
         ans = " ".join(text(b) for b in blocks)
-        ans = re.sub(r' ([.,;:!?)])', r'', ans)
+        ans = re.sub(r' ([.,;:!?)])', r'\1', ans)
         if text(q) and ans:
             items.append({"@type": "Question", "name": text(q),
                           "acceptedAnswer": {"@type": "Answer", "text": ans}})
