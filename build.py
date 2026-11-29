@@ -173,6 +173,8 @@ def head_extras():
     out = []
     if CFG.get("google_site_verification"):
         out.append(f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">')
+    if CFG.get("bing_site_verification"):
+        out.append(f'<meta name="msvalidate.01" content="{esc(CFG["bing_site_verification"])}">')
     if CFG.get("ga4_id"):
         gid = esc(CFG["ga4_id"])
         out.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>')
@@ -549,6 +551,8 @@ def build_extras(guides, cities=()):
     sm += [f"<url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
     sm.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+    if CFG.get("indexnow_key"):
+        (OUT / f'{CFG["indexnow_key"]}.txt').write_text(CFG["indexnow_key"], encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     items = "".join(
         f"<item><title>{esc(g['title'])}</title><link>{BASE_URL}/guides/{g['slug']}/</link>"
