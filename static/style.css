@@ -140,6 +140,7 @@ p { margin: 0 0 1em; }
 .callout { background: var(--brand-soft); border-radius: 12px; padding: 14px 18px; margin: 1.2em 0; font-size: .98rem; }
 .callout.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
 .callout > :last-child { margin-bottom: 0; }
+.callout.printable { border-left: 4px solid var(--brand); }
 .table-wrap { overflow-x: auto; margin: 1.2em 0; border: 1px solid var(--line); border-radius: 12px; }
 .prose table { border-collapse: collapse; width: 100%; font-size: .95rem; background: var(--surface); }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }

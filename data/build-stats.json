@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-29T00:09:23",
+  "built": "2026-11-29T00:41:37",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -62,7 +62,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2378,
+      "words": 2411,
       "affiliate_links": 10
     },
     {
@@ -89,7 +89,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1582,
+      "words": 1613,
       "affiliate_links": 0
     },
     {
@@ -98,7 +98,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1640,
+      "words": 1673,
       "affiliate_links": 4
     },
     {
@@ -125,7 +125,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1768,
+      "words": 1803,
       "affiliate_links": 0
     },
     {
@@ -136,6 +136,15 @@
       "updated": "2026-11-29",
       "words": 2031,
       "affiliate_links": 11
+    },
+    {
+      "slug": "dog-ear-infections",
+      "title": "Dog Ear Infections: Signs, Causes, Treatment and When to See a Vet",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2900,
+      "affiliate_links": 4
     },
     {
       "slug": "dog-diarrhea",
@@ -161,7 +170,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2835,
+      "words": 2842,
       "affiliate_links": 10
     },
     {
@@ -179,7 +188,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2358,
+      "words": 2391,
       "affiliate_links": 11
     },
     {
@@ -233,7 +242,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2862,
+      "words": 2865,
       "affiliate_links": 19
     },
     {
@@ -242,7 +251,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2271,
+      "words": 2304,
       "affiliate_links": 10
     },
     {
@@ -289,6 +298,15 @@
       "updated": "2026-11-29",
       "words": 1943,
       "affiliate_links": 12
+    },
+    {
+      "slug": "best-dog-ear-cleaners",
+      "title": "Best Dog Ear Cleaners: What's in Them and How to Use Them",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2953,
+      "affiliate_links": 16
     },
     {
       "slug": "best-dog-diapers-and-belly-bands",
