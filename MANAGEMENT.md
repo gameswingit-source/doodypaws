@@ -87,3 +87,11 @@ contents on desktop, and before "Keep reading"). They render only when `adsense_
 Never add ads to /quote/ or above the first paragraph.
 
 Only put an Amazon button on a product you have reason to think Amazon sells. Products sold direct (DoggieLawn, Dicky Bag) get a plain, untagged link to the maker.
+
+## City pages
+
+- Files live in `content/cities/<metro-slug>.html` and build to `/pooper-scooper-services/<slug>/`, with a hub at `/pooper-scooper-services/`. Meta needs title, description, summary, city, state, date.
+- Google treats near-identical city pages as doorway pages, so every page must carry real local content: the city's own dog-waste law and fines (official source), its disposal guidance, how to report problems, and services found in public listings with the prices they publish on their own sites.
+- List services neutrally, in alphabetical order, with no ratings, rankings or endorsements, and link to each company's own site. Re-check that each site still loads when you update a page.
+- Never contact a listed business. Lead-buyer pitches go on the board for the owner to send.
+- Pilot: 5 metros (New York, Los Angeles, Chicago, Dallas–Fort Worth, Houston). Add more only after Search Console shows the pilot pages getting impressions.

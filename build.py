@@ -41,7 +41,8 @@ CATEGORIES = [
 ]
 CAT_SLUG = {name: slug for name, slug, _ in CATEGORIES}
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "table", "thead",
-                "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code"}
+                "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code",
+                "figure", "figcaption", "img"}
 META_RE = re.compile(r"^\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 AFF_RE = re.compile(r"\{\{aff:([a-z0-9-]+)\}\}")
 H2_RE = re.compile(r"<h2>(.*?)</h2>", re.S)
@@ -237,7 +238,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
       <p class="muted">{esc(CFG['tagline'])}. Researched guides for dog owners who'd rather not step in it.</p>
     </div>
     <nav class="footer-links" aria-label="Site">
-      <a href="/guides/">All guides</a>{'<a href="/quote/">Find a scooper</a>' if CFG.get("contact_email") else ''}<a href="/about/">About</a>
+      <a href="/guides/">All guides</a>{'<a href="/quote/">Find a scooper</a>' if CFG.get("contact_email") else ''}<a href="/pooper-scooper-services/">Services by city</a><a href="/about/">About</a>
       <a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a>
     </nav>
   </div>
@@ -409,6 +410,83 @@ def build_guide(g, guides, links):
     write(path, page(path, g["title"], g["description"], main, og_type="article", jsonld=ld))
 
 
+# ---------------------------------------------------------------- city pages
+CITY_BASE = "/pooper-scooper-services/"
+
+
+def load_cities():
+    cities = []
+    d = ROOT / "content" / "cities"
+    if not d.exists():
+        return cities
+    for f in sorted(d.glob("*.html")):
+        c = read_meta_file(f)
+        for key in ("title", "description", "summary", "city", "state", "date"):
+            if key not in c:
+                sys.exit(f"cities/{f.name}: meta is missing '{key}'")
+        if c.get("draft"):
+            continue
+        c.setdefault("updated", c["date"])
+        c["category"] = "Services"
+        cities.append(c)
+    cities.sort(key=lambda c: c["city"])
+    return cities
+
+
+def city_card(c):
+    return (f'<a class="card" href="{CITY_BASE}{c["slug"]}/"><span class="tag tag-services">{esc(c["state"])}</span>'
+            f'<h3>{esc(c["city"])}</h3><p>{esc(c["summary"])}</p></a>')
+
+
+def build_city(c, cities, guides, links):
+    body, toc = prepare_body(c, links)
+    body = add_in_article_ads(body)
+    toc_html = ""
+    if len(toc) >= 3:
+        toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>'
+                    + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + "</ol></nav>")
+    updated = "" if c["updated"] == c["date"] else f' &middot; Updated {fmt_date(c["updated"])}'
+    others = [x for x in cities if x["slug"] != c["slug"]]
+    cost = [g for g in guides if g["slug"] == "pooper-scooper-service-cost"]
+    path = f"{CITY_BASE}{c['slug']}/"
+    main = f"""<article class="wrap article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{CITY_BASE}">Scooper services by city</a> / {esc(c['city'])}</nav>
+  <header class="article-head">
+    <span class="tag tag-services">Services</span>
+    <h1>{esc(c['title'])}</h1>
+    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(c['date'])}{updated}</p>
+  </header>
+  <div class="article-grid">
+    <div class="prose">{body}</div>
+    <aside class="side">{toc_html}{ad_slot("sidebar")}</aside>
+  </div>
+</article>
+{quote_cta()}
+<div class="wrap">{ad_slot("after_article")}</div>
+<section class="wrap related"><h2>Other cities</h2><div class="cards">{''.join(city_card(x) for x in others[:3])}{''.join(card(g) for g in cost)}</div></section>"""
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["title"],
+           "description": c["description"], "datePublished": c["date"], "dateModified": c["updated"],
+           "mainEntityOfPage": BASE_URL + path, "author": {"@type": "Organization", "name": "Doody Paws"},
+           "publisher": org_ld(), "image": BASE_URL + "/assets/og.png"},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Scooper services by city", "item": BASE_URL + CITY_BASE},
+              {"@type": "ListItem", "position": 3, "name": c["city"], "item": BASE_URL + path}]}]
+    write(path, page(path, c["title"], c["description"], main, og_type="article", jsonld=ld))
+
+
+def build_city_hub(cities):
+    if not cities:
+        return
+    main = f"""<div class="wrap page-head"><h1>Pooper scooper services by city</h1>
+<p class="lede">Local prices, the services we found in public listings, and each city's own dog-waste rules. We don't rank or endorse any company.</p></div>
+<div class="wrap"><div class="cards">{''.join(city_card(c) for c in cities)}</div>
+<p class="muted">Don't see your city? <a href="/quote/">Request a quote</a> or read <a href="/guides/pooper-scooper-service-cost/">what pooper scooper services cost</a>.</p></div>
+{quote_cta()}"""
+    write(CITY_BASE, page(CITY_BASE, "Pooper scooper services by city",
+                          "Pooper scooper services, local prices and dog-waste rules in major U.S. cities.", main))
+
+
 def build_pages():
     subs = {
         "{{disclosure_line}}": disclosure_line(),
@@ -432,9 +510,11 @@ def build_pages():
                                      noindex=bool(p.get("noindex"))))
 
 
-def build_extras(guides):
+def build_extras(guides, cities=()):
     today = datetime.date.today().isoformat()
     urls = [("/", today), ("/guides/", today)] + [(f"/guides/{g['slug']}/", g["updated"]) for g in guides]
+    if cities:
+        urls += [(CITY_BASE, today)] + [(f"{CITY_BASE}{c['slug']}/", c["updated"]) for c in cities]
     urls += [(f"/{f.stem}/", today) for f in sorted((ROOT / "content" / "pages").glob("*.html"))
              if not read_meta_file(f).get("noindex")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -476,17 +556,23 @@ def main():
     build_guides_index(guides)
     for g in guides:
         build_guide(g, guides, links)
+    cities = load_cities()
+    for c in cities:
+        build_city(c, cities, guides, links)
+    build_city_hub(cities)
     build_pages()
-    build_extras(guides)
+    build_extras(guides, cities)
     stats = {"built": datetime.datetime.now().isoformat(timespec="seconds"), "base_url": BASE_URL,
              "guides": [{"slug": g["slug"], "title": g["title"], "category": g["category"], "date": g["date"],
                          "updated": g["updated"], "words": len(strip_tags(g["body"]).split()),
-                         "affiliate_links": len(AFF_RE.findall(g["body"]))} for g in guides]}
+                         "affiliate_links": len(AFF_RE.findall(g["body"]))} for g in guides],
+             "cities": [{"slug": c["slug"], "city": c["city"], "words": len(strip_tags(c["body"]).split())}
+                        for c in cities]}
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "build-stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     for w in WARNINGS:
         print("WARNING:", w)
-    print(f"Built {len(guides)} guides into {OUT} for {BASE_URL}")
+    print(f"Built {len(guides)} guides and {len(cities)} city pages into {OUT} for {BASE_URL}")
 
 
 if __name__ == "__main__":

@@ -200,3 +200,7 @@ p { margin: 0 0 1em; }
 .btn-sm { padding: 7px 14px; font-size: .88rem; white-space: nowrap; }
 table.picks td:last-child { text-align: right; width: 1%; }
 @media (max-width: 640px) { table.picks th:nth-child(2), table.picks td:nth-child(2) { font-size: .9rem; } }
+
+.chart-figure { margin: 1.6em auto; max-width: 460px; text-align: center; }
+.chart-figure img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 24px rgba(31,42,36,.12); }
+.chart-figure figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted); display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }

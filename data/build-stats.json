@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T21:11:47",
+  "built": "2026-11-28T21:30:47",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -53,7 +53,7 @@
       "category": "Services",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1489,
+      "words": 1509,
       "affiliate_links": 0
     },
     {
@@ -62,7 +62,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1741,
+      "words": 1751,
       "affiliate_links": 0
     },
     {
@@ -127,6 +127,33 @@
       "updated": "2026-11-29",
       "words": 1943,
       "affiliate_links": 12
+    }
+  ],
+  "cities": [
+    {
+      "slug": "chicago",
+      "city": "Chicago",
+      "words": 876
+    },
+    {
+      "slug": "dallas-fort-worth",
+      "city": "Dallas\u2013Fort Worth",
+      "words": 920
+    },
+    {
+      "slug": "houston",
+      "city": "Houston",
+      "words": 877
+    },
+    {
+      "slug": "los-angeles",
+      "city": "Los Angeles",
+      "words": 920
+    },
+    {
+      "slug": "new-york",
+      "city": "New York City",
+      "words": 950
     }
   ]
 }
