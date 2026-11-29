@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T22:40:42",
+  "built": "2026-11-28T22:51:45",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -8,7 +8,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2149,
+      "words": 2157,
       "affiliate_links": 0
     },
     {
@@ -35,7 +35,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1950,
+      "words": 1965,
       "affiliate_links": 0
     },
     {
@@ -89,7 +89,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1634,
+      "words": 1640,
       "affiliate_links": 4
     },
     {
@@ -107,7 +107,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2593,
+      "words": 2600,
       "affiliate_links": 14
     },
     {
@@ -116,7 +116,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1751,
+      "words": 1768,
       "affiliate_links": 0
     },
     {
@@ -134,8 +134,17 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2066,
+      "words": 2083,
       "affiliate_links": 1
+    },
+    {
+      "slug": "dog-constipation",
+      "title": "Dog Constipation: Causes, Safe Home Remedies and When to See a Vet",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1941,
+      "affiliate_links": 10
     },
     {
       "slug": "do-dog-waste-digesters-work",
@@ -154,6 +163,24 @@
       "updated": "2026-11-29",
       "words": 2358,
       "affiliate_links": 11
+    },
+    {
+      "slug": "blood-in-dog-poop",
+      "title": "Blood in Dog Poop: What Red or Black Stool Means and What to Do",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2056,
+      "affiliate_links": 6
+    },
+    {
+      "slug": "best-probiotics-for-dogs",
+      "title": "Best Probiotics for Dogs: What the Evidence Says and 6 Picks",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2184,
+      "affiliate_links": 14
     },
     {
       "slug": "best-pooper-scooper-tools",
@@ -190,6 +217,15 @@
       "updated": "2026-11-29",
       "words": 2271,
       "affiliate_links": 10
+    },
+    {
+      "slug": "best-fiber-supplements-for-dogs",
+      "title": "Best Fiber Supplements for Dogs: Psyllium, Pumpkin and 7 Picks",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2495,
+      "affiliate_links": 15
     },
     {
       "slug": "best-enzyme-cleaners-for-dog-poop",
