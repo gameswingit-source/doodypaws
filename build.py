@@ -119,6 +119,9 @@ def prepare_body(g, links):
             sys.exit(f"{g['slug']}: unknown affiliate key '{k}' (add it to data/links.*.json)")
         return esc(tag_url(links[k]["url"]))
 
+    if AFF_RE.search(body) and "commission" not in body[:600]:
+        body = ('<div class="callout"><p>Doody Paws may earn a commission if you buy through links on this page, '
+                'at no extra cost to you.</p></div>' + "\n") + body
     body = AFF_RE.sub(aff, body)
     for tag in set(t.lower() for t in TAG_RE.findall(body)):
         if tag not in ALLOWED_TAGS:

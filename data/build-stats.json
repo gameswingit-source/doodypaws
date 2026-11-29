@@ -1,7 +1,34 @@
 {
-  "built": "2026-11-28T20:43:15",
+  "built": "2026-11-28T20:55:47",
   "base_url": "https://doodypaws.com",
   "guides": [
+    {
+      "slug": "worms-in-dog-poop",
+      "title": "Worms in Dog Poop: What They Look Like and What to Do",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2130,
+      "affiliate_links": 0
+    },
+    {
+      "slug": "why-do-dogs-eat-poop",
+      "title": "Why Does My Dog Eat Poop? The Reasons and How to Stop It",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2116,
+      "affiliate_links": 3
+    },
+    {
+      "slug": "mucus-in-dog-poop",
+      "title": "Mucus in Dog Poop: What It Means and When to Worry",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1935,
+      "affiliate_links": 0
+    },
     {
       "slug": "how-to-dispose-of-dog-poop",
       "title": "How to Dispose of Dog Poop: Trash, Toilet, Compost or Digester?",
@@ -17,7 +44,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1541,
+      "words": 1551,
       "affiliate_links": 0
     },
     {
@@ -35,8 +62,17 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1696,
+      "words": 1741,
       "affiliate_links": 0
+    },
+    {
+      "slug": "dog-diarrhea",
+      "title": "Dog Diarrhea: Causes, Home Care and When to See the Vet",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2032,
+      "affiliate_links": 1
     },
     {
       "slug": "best-pooper-scooper-tools",
@@ -44,8 +80,8 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1787,
-      "affiliate_links": 6
+      "words": 1782,
+      "affiliate_links": 12
     },
     {
       "slug": "best-dog-poop-bags",
@@ -53,8 +89,8 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1935,
-      "affiliate_links": 6
+      "words": 1931,
+      "affiliate_links": 12
     }
   ]
 }
