@@ -394,9 +394,38 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
     return doc
 
 
+CARD_ART_DEFAULT = {"Health": "bowl", "Yard": "lawn", "Puppies": "pads", "Gear": "bags", "Services": "scooper"}
+CARD_ART_OVERRIDE = {  # where the first product link isn't the best picture of the topic
+    "pooper-scooper-service-cost": "scooper", "how-to-start-a-pooper-scooper-business": "scooper",
+    "questions-to-ask-a-pooper-scooper-company": "scooper", "pooper-scooper-service-vs-diy": "jaw-scooper",
+    "how-to-dispose-of-dog-poop": "trash-can", "dog-poop-color-chart": "bowl",
+}
+AFF_KEY_RE = re.compile(r"\{\{aff:([^}]+)\}\}")
+
+
+def pick_card_art(g, links):
+    """A product-type drawing for the card thumbnail: override, else first product link, else category."""
+    art = CARD_ART_OVERRIDE.get(g["slug"])
+    if not art:
+        for key in AFF_KEY_RE.findall(g.get("body", "")):
+            art = art_for(links.get(key, {}).get("name", ""))
+            if art:
+                break
+    art = art or CARD_ART_DEFAULT.get(g["category"], "bags")
+    return art if (ROOT / "static" / "img" / "products" / f"{art}.svg").exists() else None
+
+
+def card_thumb(art, cat_slug):
+    if not art:
+        return ""
+    return (f'<span class="card-thumb thumb-{cat_slug}" aria-hidden="true">'
+            f'<img src="/assets/img/products/{art}.svg" alt="" loading="lazy" width="96" height="96"></span>')
+
+
 def card(g):
     s = CAT_SLUG[g["category"]]
-    return (f'<a class="card" href="/guides/{g["slug"]}/"><span class="tag tag-{s}">{esc(g["category"])}</span>'
+    return (f'<a class="card" href="/guides/{g["slug"]}/">{card_thumb(g.get("art"), s)}'
+            f'<span class="tag tag-{s}">{esc(g["category"])}</span>'
             f'<h3>{esc(g["title"])}</h3><p>{esc(g["summary"])}</p>'
             f'<span class="card-meta">{g["reading_minutes"]} min read</span></a>')
 
@@ -588,7 +617,8 @@ def load_cities():
 
 
 def city_card(c):
-    return (f'<a class="card" href="{CITY_BASE}{c["slug"]}/"><span class="tag tag-services">{esc(c["state"])}</span>'
+    return (f'<a class="card" href="{CITY_BASE}{c["slug"]}/">{card_thumb("scooper", "services")}'
+            f'<span class="tag tag-services">{esc(c["state"])}</span>'
             f'<h3>{esc(c["city"])}</h3><p>{esc(c["summary"])}</p></a>')
 
 
@@ -737,6 +767,8 @@ def main():
     shutil.copytree(ROOT / "static", OUT / "assets")
     shutil.copy(ROOT / "static" / "favicon.svg", OUT / "favicon.svg")
     links = load_links()
+    for g in guides:
+        g["art"] = pick_card_art(g, links)
     global DEALS_LIVE
     DEALS_LIVE = any(has_deal(v) for v in links.values())
     build_home(guides)

@@ -95,6 +95,15 @@ p { margin: 0 0 1em; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
 .card:hover { border-color: var(--brand); transform: translateY(-2px); color: var(--ink); }
+.card-thumb { display: flex; align-items: center; justify-content: center; height: 128px; margin: -20px -20px 10px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; position: relative; }
+.card-thumb img { width: 96px; height: 96px; position: relative; transition: transform .2s ease; }
+.card:hover .card-thumb img { transform: scale(1.06) rotate(-3deg); }
+.card-thumb::before { content: ""; position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(circle at 18% 30%, currentColor 0 7px, transparent 8px), radial-gradient(circle at 84% 72%, currentColor 0 10px, transparent 11px), radial-gradient(circle at 70% 18%, currentColor 0 4px, transparent 5px); }
+.thumb-health { background: var(--warn-soft); color: #f6d5cb; }
+.thumb-yard { background: var(--brand-soft); color: #c9e2d3; }
+.thumb-puppies { background: var(--puppies-soft); color: #ddd0ee; }
+.thumb-gear { background: var(--accent-soft); color: #f6dfa8; }
+.thumb-services { background: #e6ecf8; color: #cdd8ef; }
 .card h3 { margin: 4px 0 0; }
 .card p { color: var(--muted); font-size: .95rem; margin: 0; flex: 1; }
 .card-meta { font-size: .85rem; color: var(--muted); }
