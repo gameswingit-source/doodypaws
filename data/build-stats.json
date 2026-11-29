@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-29T12:58:38",
+  "built": "2026-11-29T13:33:41",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -264,6 +264,15 @@
       "affiliate_links": 6
     },
     {
+      "slug": "best-puppy-playpens",
+      "title": "Best Puppy Playpens for Potty Training (and How to Set One Up)",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2373,
+      "affiliate_links": 10
+    },
+    {
       "slug": "best-probiotics-for-dogs",
       "title": "Best Probiotics for Dogs: What the Evidence Says and 6 Picks",
       "category": "Health",
@@ -345,6 +354,15 @@
       "affiliate_links": 10
     },
     {
+      "slug": "best-dog-wipes",
+      "title": "Best Dog Wipes for Butts, Paws and Quick Clean-Ups",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2384,
+      "affiliate_links": 10
+    },
+    {
       "slug": "best-dog-waste-stations",
       "title": "Best Dog Waste Stations for HOAs and Apartments: A Buyer's Guide",
       "category": "Gear",
@@ -360,6 +378,15 @@
       "date": "2026-11-29",
       "updated": "2026-11-29",
       "words": 1951,
+      "affiliate_links": 12
+    },
+    {
+      "slug": "best-dog-food-for-sensitive-stomachs",
+      "title": "Best Dog Food for Sensitive Stomachs: What Vets Say and 5 Picks",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2585,
       "affiliate_links": 12
     },
     {

@@ -14,6 +14,7 @@ import datetime
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -94,7 +95,7 @@ def load_guides():
                 sys.exit(f"{f.name}: meta is missing '{key}'")
         if g["category"] not in CAT_SLUG:
             sys.exit(f"{f.name}: unknown category {g['category']}")
-        if g.get("draft"):
+        if g.get("draft") or f.stem in os.environ.get("HOLD_GUIDES", "").split(","):  # HOLD_GUIDES: slugs still in fact-check
             continue
         g.setdefault("updated", g["date"])
         g.setdefault("reading_minutes", max(3, round(len(strip_tags(g["body"]).split()) / 230)))
@@ -406,7 +407,7 @@ CARD_ART_DEFAULT = {"Health": "bowl", "Yard": "lawn", "Puppies": "pads", "Gear":
 CARD_ART_OVERRIDE = {  # where the first product link isn't the best picture of the topic
     "pooper-scooper-service-cost": "scooper", "how-to-start-a-pooper-scooper-business": "scooper",
     "questions-to-ask-a-pooper-scooper-company": "scooper", "pooper-scooper-service-vs-diy": "jaw-scooper",
-    "how-to-dispose-of-dog-poop": "trash-can", "dog-poop-color-chart": "bowl",
+    "how-to-dispose-of-dog-poop": "trash-can", "dog-poop-color-chart": "bowl", "best-dog-food-for-sensitive-stomachs": "food-bag",
 }
 AFF_KEY_RE = re.compile(r"\{\{aff:([^}]+)\}\}")
 
