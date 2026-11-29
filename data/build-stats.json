@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-29T13:35:14",
+  "built": "2026-11-29T13:59:27",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -17,7 +17,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2153,
+      "words": 2168,
       "affiliate_links": 8
     },
     {
@@ -44,7 +44,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2477,
+      "words": 2494,
       "affiliate_links": 8
     },
     {
@@ -80,7 +80,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2121,
+      "words": 2138,
       "affiliate_links": 4
     },
     {
@@ -98,7 +98,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2447,
+      "words": 2457,
       "affiliate_links": 10
     },
     {
@@ -152,7 +152,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2923,
+      "words": 2945,
       "affiliate_links": 14
     },
     {
@@ -273,6 +273,15 @@
       "affiliate_links": 10
     },
     {
+      "slug": "best-puppy-pee-pads",
+      "title": "Best Puppy Pee Pads: Disposable, Washable and Chew-Resistant Picks",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2335,
+      "affiliate_links": 12
+    },
+    {
       "slug": "best-probiotics-for-dogs",
       "title": "Best Probiotics for Dogs: What the Evidence Says and 6 Picks",
       "category": "Health",
@@ -305,8 +314,17 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2051,
+      "words": 2073,
       "affiliate_links": 10
+    },
+    {
+      "slug": "best-poop-bag-carriers-for-walks",
+      "title": "Best Poop Bag Carriers for Walks: How to Carry the Full Bag",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1961,
+      "affiliate_links": 8
     },
     {
       "slug": "best-outdoor-dog-poop-trash-cans",
@@ -332,7 +350,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2305,
+      "words": 2325,
       "affiliate_links": 10
     },
     {
@@ -381,12 +399,21 @@
       "affiliate_links": 10
     },
     {
+      "slug": "best-dog-spot-lawn-repair",
+      "title": "Best Dog Spot Lawn Repair: Patch Kits, Seed, Sod and What Doesn't Work",
+      "category": "Yard",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2083,
+      "affiliate_links": 8
+    },
+    {
       "slug": "best-dog-poop-bags",
       "title": "Best Dog Poop Bags: Compostable vs. Biodegradable vs. Plastic",
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1951,
+      "words": 1968,
       "affiliate_links": 12
     },
     {
@@ -406,6 +433,15 @@
       "updated": "2026-11-29",
       "words": 3248,
       "affiliate_links": 16
+    },
+    {
+      "slug": "best-dog-doors",
+      "title": "Best Dog Doors for Potty Access (Door, Wall and Sliding Glass)",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2384,
+      "affiliate_links": 10
     },
     {
       "slug": "best-dog-diapers-and-belly-bands",
