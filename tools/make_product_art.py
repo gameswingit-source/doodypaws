@@ -72,6 +72,13 @@ ART = {
     "tub": f'''<rect x="54" y="64" width="92" height="96" rx="14" fill="{G}" {S}/>
 <rect x="48" y="50" width="104" height="22" rx="8" fill="{A}" {S}/>
 {label(68, 92, 64, 44)}{paw(100, 115, 1.0, G)}''',
+    # portable carpet spot cleaner: body, clear tank, carry handle, hose and nozzle
+    "spot-cleaner": f'''<rect x="44" y="78" width="88" height="86" rx="16" fill="{G}" {S}/>
+<rect x="54" y="58" width="52" height="34" rx="8" fill="{GS}" {S}/><path d="M60 80 H100" stroke="#7fb3d5" stroke-width="8"/>
+<path d="M62 58 V40 H112 V78" fill="none" {S}/>
+<path d="M132 120 C162 120 170 100 160 80 C152 64 136 62 132 46" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>
+<path d="M124 34 H146 L150 48 H120 Z" fill="{A}" {S}/>
+{label(58, 110, 48, 30)}{paw(82, 125, .8, G)}<circle cx="60" cy="168" r="0" fill="none"/>''',
     # chews jar with a chew
     "chews": f'''<rect x="58" y="62" width="84" height="98" rx="18" fill="{G}" {S}/>
 <rect x="64" y="46" width="72" height="20" rx="7" fill="{A}" {S}/>
@@ -202,7 +209,7 @@ MAIN_LABEL = {
     "cone": "recovery cone", "flea": "flea and tick treatment", "muzzle": "basket muzzle", "bowl": "slow feeder bowl",
     "litter-box": "covered litter box", "bells": "potty bells", "fountain": "pet water fountain",
     "trimmer": "pet trimmer", "lawn": "lawn repair seed", "rug": "runner rug", "balm": "tin of paw balm",
-    "sachets": "box of probiotic packets",
+    "sachets": "box of probiotic packets", "spot-cleaner": "portable carpet spot cleaner",
 }
 
 

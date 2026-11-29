@@ -3,6 +3,7 @@ import re
 
 RULES = [
     ("sachets", r"fortiflora"),
+    ("spot-cleaner", r"little green|spotclean|cleanslate|portable spot cleaner|carpet cleaner"),
     ("handle-bags", r"handle bags|hand armor"),
     ("station", r"station|dispenser box|junior bag dispenser"),
     ("dispenser", r"dispenser|bag holder|stash bag|pack out bag"),

@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-29T01:45:57",
+  "built": "2026-11-29T02:07:25",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -37,6 +37,15 @@
       "updated": "2026-11-29",
       "words": 2144,
       "affiliate_links": 3
+    },
+    {
+      "slug": "pooper-scooper-service-vs-diy",
+      "title": "Pooper Scooper Service vs. Doing It Yourself: Which Is Worth It?",
+      "category": "Services",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2235,
+      "affiliate_links": 8
     },
     {
       "slug": "mucus-in-dog-poop",
@@ -120,6 +129,15 @@
       "affiliate_links": 14
     },
     {
+      "slug": "giardia-in-dogs",
+      "title": "Giardia in Dogs: Signs, Poop, Testing, Treatment and Cleanup",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2298,
+      "affiliate_links": 6
+    },
+    {
       "slug": "dog-poop-color-chart",
       "title": "Dog Poop Color Chart: What Your Dog's Poop Is Telling You",
       "category": "Health",
@@ -192,6 +210,15 @@
       "affiliate_links": 11
     },
     {
+      "slug": "can-you-get-sick-from-dog-poop",
+      "title": "Can You Get Sick From Dog Poop? The Real Risks and How to Avoid Them",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2471,
+      "affiliate_links": 4
+    },
+    {
       "slug": "blood-in-dog-poop",
       "title": "Blood in Dog Poop: What Red or Black Stool Means and What to Do",
       "category": "Health",
@@ -215,7 +242,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1782,
+      "words": 1768,
       "affiliate_links": 12
     },
     {
@@ -296,7 +323,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1943,
+      "words": 1951,
       "affiliate_links": 12
     },
     {
