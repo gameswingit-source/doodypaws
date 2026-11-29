@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T21:43:12",
+  "built": "2026-11-28T22:02:34",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -8,8 +8,17 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2130,
+      "words": 2149,
       "affiliate_links": 0
+    },
+    {
+      "slug": "potty-trained-dog-having-accidents",
+      "title": "Why Is My Potty-Trained Dog Having Accidents? Causes and Fixes",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2080,
+      "affiliate_links": 8
     },
     {
       "slug": "why-do-dogs-eat-poop",
@@ -17,7 +26,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2116,
+      "words": 2144,
       "affiliate_links": 3
     },
     {
@@ -37,6 +46,15 @@
       "updated": "2026-11-29",
       "words": 2093,
       "affiliate_links": 4
+    },
+    {
+      "slug": "how-to-potty-train-a-puppy",
+      "title": "How to Potty Train a Puppy: A Step-by-Step Plan That Works",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2378,
+      "affiliate_links": 10
     },
     {
       "slug": "how-to-get-rid-of-dog-poop-smell-in-yard",
@@ -66,6 +84,15 @@
       "affiliate_links": 0
     },
     {
+      "slug": "how-often-do-puppies-poop",
+      "title": "How Often Do Puppies Poop? A Chart by Age",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1634,
+      "affiliate_links": 4
+    },
+    {
       "slug": "pooper-scooper-service-cost",
       "title": "How Much Does a Pooper Scooper Service Cost? (And Is It Worth It?)",
       "category": "Services",
@@ -89,7 +116,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2047,
+      "words": 2066,
       "affiliate_links": 1
     },
     {
@@ -100,6 +127,15 @@
       "updated": "2026-11-29",
       "words": 1783,
       "affiliate_links": 6
+    },
+    {
+      "slug": "crate-training-potty-training",
+      "title": "Crate Training for Potty Training: Sizing, Schedules and Time Limits",
+      "category": "Puppies",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2358,
+      "affiliate_links": 11
     },
     {
       "slug": "best-pooper-scooper-tools",
@@ -134,7 +170,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2224,
+      "words": 2257,
       "affiliate_links": 10
     },
     {
@@ -143,7 +179,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2246,
+      "words": 2280,
       "affiliate_links": 10
     },
     {

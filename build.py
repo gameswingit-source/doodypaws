@@ -36,6 +36,7 @@ SITE = CFG["site_name"]
 CATEGORIES = [
     ("Health", "health", "What your dog's poop says about their health, and when to call the vet."),
     ("Yard", "yard", "Cleanup schedules, disposal and keeping a poop-free lawn."),
+    ("Puppies", "puppies", "Potty training, crate training and what's normal for a new puppy."),
     ("Gear", "gear", "Bags, scoopers and tools worth buying, and what to skip."),
     ("Services", "services", "Pooper scooper services: what they cost and how to pick one."),
 ]
@@ -148,6 +149,7 @@ def prepare_body(g, links):
 ICONS = {
     "health": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     "yard": '<path d="M4 20h16M7 20c0-5 1-9 5-12M12 20c0-4 2-7 6-9M9 20c-1-3-3-5-5-6"/>',
+    "puppies": '<circle cx="8" cy="5" r="1.8"/><circle cx="16" cy="5" r="1.8"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4-6 7 0 2 2 3 3.5 2.5 1-.3 1.7-.8 2.5-.8s1.5.5 2.5.8C16 21 18 20 18 18c0-3-3-7-6-7z"/>',
     "gear": '<path d="M7 8h10l-1 12H8L7 8zM9 8a3 3 0 0 1 6 0"/>',
     "services": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
 }
@@ -331,7 +333,7 @@ def build_guides_index(guides):
         sections.append(f'<section class="cat" id="{s}"><div class="cat-head">{icon(s)}<div><h2>{name}</h2>'
                         f'<p class="muted">{esc(desc)}</p></div></div><div class="cards">{inner}</div></section>')
     main = f"""<div class="wrap page-head"><h1>All guides</h1>
-<p class="lede">{len(guides)} guides on dog health, yard cleanup, gear and services.</p></div>
+<p class="lede">{len(guides)} guides on dog health, yard cleanup, puppies, gear and services.</p></div>
 <div class="wrap">{''.join(sections)}</div>"""
     write("/guides/", page("/guides/", "All guides", "Every Doody Paws guide: dog poop health, yard cleanup, "
                            "disposal, bags, scoopers and pooper scooper services.", main))

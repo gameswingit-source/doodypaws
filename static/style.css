@@ -16,6 +16,8 @@
   --yard: #2e6b4f;
   --gear: #9a6a12;
   --services: #3d5a99;
+  --puppies: #7a4fa0;
+  --puppies-soft: #f1eaf8;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(31, 42, 36, .06), 0 6px 20px rgba(31, 42, 36, .06);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -67,7 +69,7 @@ p { margin: 0 0 1em; }
 .hero-art .paw { width: min(260px, 70%); color: var(--brand); opacity: .92; transform: rotate(-12deg); filter: drop-shadow(0 12px 24px rgba(46, 107, 79, .25)); }
 
 /* tiles */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -28px; position: relative; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: -28px; position: relative; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s ease; }
 .tile:hover { transform: translateY(-2px); color: var(--ink); }
 .tile p { color: var(--muted); font-size: .95rem; margin: 0; }
@@ -76,9 +78,11 @@ p { margin: 0 0 1em; }
 .tile-yard .icon { color: var(--yard); background: var(--brand-soft); }
 .tile-gear .icon { color: var(--gear); background: var(--accent-soft); }
 .tile-services .icon { color: var(--services); background: #e8eefb; }
+.tile-puppies .icon { color: var(--puppies); background: var(--puppies-soft); }
 #yard .cat-head .icon { color: var(--yard); background: var(--brand-soft); }
 #gear .cat-head .icon { color: var(--gear); background: var(--accent-soft); }
 #services .cat-head .icon { color: var(--services); background: #e8eefb; }
+#puppies .cat-head .icon { color: var(--puppies); background: var(--puppies-soft); }
 
 /* feature */
 .feature { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 36px; margin-top: 48px; box-shadow: var(--shadow); }
@@ -99,6 +103,7 @@ p { margin: 0 0 1em; }
 .tag-yard { color: var(--yard); background: var(--brand-soft); }
 .tag-gear { color: var(--gear); background: var(--accent-soft); }
 .tag-services { color: var(--services); background: #e8eefb; }
+.tag-puppies { color: var(--puppies); background: var(--puppies-soft); }
 
 .promise { margin-top: 56px; margin-bottom: 64px; background: var(--brand); color: #fff; border-radius: 20px; padding: 36px; }
 .promise p { max-width: 70ch; opacity: .92; }
@@ -158,7 +163,7 @@ p { margin: 0 0 1em; }
 .fine p { margin: 0 0 4px; }
 
 @media (max-width: 960px) {
-  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .article-grid { grid-template-columns: 1fr; gap: 0; }
   .side { position: static; order: -1; margin-bottom: 24px; }
