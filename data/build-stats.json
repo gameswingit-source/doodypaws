@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-29T01:24:17",
+  "built": "2026-11-29T01:45:57",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -329,6 +329,26 @@
   ],
   "cities": [
     {
+      "slug": "atlanta",
+      "city": "Atlanta",
+      "words": 1064
+    },
+    {
+      "slug": "austin",
+      "city": "Austin",
+      "words": 1080
+    },
+    {
+      "slug": "boston",
+      "city": "Boston",
+      "words": 1031
+    },
+    {
+      "slug": "charlotte",
+      "city": "Charlotte",
+      "words": 1048
+    },
+    {
       "slug": "chicago",
       "city": "Chicago",
       "words": 876
@@ -339,9 +359,19 @@
       "words": 920
     },
     {
+      "slug": "denver",
+      "city": "Denver",
+      "words": 1103
+    },
+    {
       "slug": "houston",
       "city": "Houston",
       "words": 877
+    },
+    {
+      "slug": "las-vegas",
+      "city": "Las Vegas",
+      "words": 1127
     },
     {
       "slug": "los-angeles",
@@ -349,9 +379,54 @@
       "words": 920
     },
     {
+      "slug": "miami",
+      "city": "Miami",
+      "words": 994
+    },
+    {
+      "slug": "minneapolis-st-paul",
+      "city": "Minneapolis\u2013St. Paul",
+      "words": 1053
+    },
+    {
       "slug": "new-york",
       "city": "New York City",
       "words": 950
+    },
+    {
+      "slug": "philadelphia",
+      "city": "Philadelphia",
+      "words": 1126
+    },
+    {
+      "slug": "phoenix",
+      "city": "Phoenix",
+      "words": 1130
+    },
+    {
+      "slug": "san-antonio",
+      "city": "San Antonio",
+      "words": 1085
+    },
+    {
+      "slug": "san-diego",
+      "city": "San Diego",
+      "words": 1046
+    },
+    {
+      "slug": "seattle",
+      "city": "Seattle",
+      "words": 1036
+    },
+    {
+      "slug": "tampa",
+      "city": "Tampa",
+      "words": 1056
+    },
+    {
+      "slug": "washington-dc",
+      "city": "Washington",
+      "words": 1066
     }
   ]
 }
