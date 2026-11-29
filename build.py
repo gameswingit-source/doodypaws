@@ -23,6 +23,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 from make_product_art import MAIN_LABEL as ART_LABEL  # noqa: E402
 from product_art_rules import art_for  # noqa: E402
+import make_og  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
@@ -45,6 +46,7 @@ CATEGORIES = [
     ("Services", "services", "Pooper scooper services: what they cost and how to pick one."),
 ]
 CAT_SLUG = {name: slug for name, slug, _ in CATEGORIES}
+SHORT_RE = re.compile(r"<p><strong>((?:The )?[Ss]hort answer:?)</strong>")
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "table", "thead",
                 "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code",
                 "figure", "figcaption", "img", "s"}
@@ -226,6 +228,7 @@ def prepare_body(g, links):
         body = ('<div class="callout"><p>Doody Paws may earn a commission if you buy through links on this page, '
                 'at no extra cost to you.</p></div>' + "\n") + body
     body = AFF_RE.sub(aff, body)
+    body = SHORT_RE.sub(r'<p class="short-answer"><strong></strong>', body, count=1)
     for tag in set(t.lower() for t in TAG_RE.findall(body)):
         if tag not in ALLOWED_TAGS:
             WARNINGS.append(f"{g['slug']}: unexpected <{tag}> tag")
@@ -322,7 +325,8 @@ def faq_ld(body):
         return None
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
 
-def page(path, title, description, main, *, og_type="website", jsonld=None, noindex=False, body_class=""):
+def page(path, title, description, main, *, og_type="website", jsonld=None, noindex=False, body_class="",
+         og_image="/assets/og.png"):
     url = BASE_URL + path
     full_title = f"{title} | {SITE}" if title != SITE else f"{SITE}: {CFG['tagline']}"
     ld = ""
@@ -343,7 +347,10 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:image" content="{BASE_URL}/assets/og.png">
+<meta property="og:image" content="{BASE_URL}{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2e6b4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -504,16 +511,27 @@ def add_in_article_ads(body):
     return "".join(out)
 
 
+def toc_block(toc):
+    """Contents box: open on wide screens, a tap-to-open bar on phones and tablets."""
+    if len(toc) < 3:
+        return ""
+    items = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
+    return ('<details class="toc" open><summary>On this page</summary><ol>' + items + '</ol></details>'
+            '<script>if(matchMedia("(max-width:960px)").matches)'
+            'document.currentScript.previousElementSibling.open=false</script>')
+
+
+def og_for(slug):
+    return f"/assets/img/og/{slug}.png" if (ROOT / "static" / "img" / "og" / f"{slug}.png").exists() else "/assets/og.png"
+
+
 def build_guide(g, guides, links):
     body, toc = prepare_body(g, links)
     body = add_in_article_ads(body)
     s = CAT_SLUG[g["category"]]
     related = [x for x in guides if x["category"] == g["category"] and x["slug"] != g["slug"]]
     related += [x for x in guides if x["category"] != g["category"]]
-    toc_html = ""
-    if len(toc) >= 3:
-        toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>'
-                    + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + "</ol></nav>")
+    toc_html = toc_block(toc)
     updated = "" if g["updated"] == g["date"] else f' &middot; Updated {fmt_date(g["updated"])}'
     main = f"""<article class="wrap article">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <a href="/guides/#{s}">{g['category']}</a></nav>
@@ -534,7 +552,7 @@ def build_guide(g, guides, links):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
            "description": g["description"], "datePublished": g["date"], "dateModified": g["updated"],
            "mainEntityOfPage": BASE_URL + path, "author": {"@type": "Organization", "name": "Doody Paws"},
-           "publisher": org_ld(), "image": BASE_URL + "/assets/og.png"},
+           "publisher": org_ld(), "image": BASE_URL + og_for(g["slug"])},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
               {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE_URL + "/guides/"},
@@ -542,7 +560,8 @@ def build_guide(g, guides, links):
     faq = faq_ld(body)
     if faq:
         ld.append(faq)
-    write(path, page(path, g["title"], g["description"], main, og_type="article", jsonld=ld))
+    write(path, page(path, g["title"], g["description"], main, og_type="article", jsonld=ld,
+                      og_image=og_for(g["slug"])))
 
 
 # ---------------------------------------------------------------- city pages
@@ -576,10 +595,7 @@ def city_card(c):
 def build_city(c, cities, guides, links):
     body, toc = prepare_body(c, links)
     body = add_in_article_ads(body)
-    toc_html = ""
-    if len(toc) >= 3:
-        toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>'
-                    + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc) + "</ol></nav>")
+    toc_html = toc_block(toc)
     updated = "" if c["updated"] == c["date"] else f' &middot; Updated {fmt_date(c["updated"])}'
     others = [x for x in cities if x["slug"] != c["slug"]]
     cost = [g for g in guides if g["slug"] == "pooper-scooper-service-cost"]
@@ -602,12 +618,13 @@ def build_city(c, cities, guides, links):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["title"],
            "description": c["description"], "datePublished": c["date"], "dateModified": c["updated"],
            "mainEntityOfPage": BASE_URL + path, "author": {"@type": "Organization", "name": "Doody Paws"},
-           "publisher": org_ld(), "image": BASE_URL + "/assets/og.png"},
+           "publisher": org_ld(), "image": BASE_URL + og_for("city-" + c["slug"])},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
               {"@type": "ListItem", "position": 2, "name": "Scooper services by city", "item": BASE_URL + CITY_BASE},
               {"@type": "ListItem", "position": 3, "name": c["city"], "item": BASE_URL + path}]}]
-    write(path, page(path, c["title"], c["description"], main, og_type="article", jsonld=ld))
+    write(path, page(path, c["title"], c["description"], main, og_type="article", jsonld=ld,
+                      og_image=og_for("city-" + c["slug"])))
 
 
 def build_city_hub(cities):
@@ -713,9 +730,12 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
+    guides = load_guides()
+    n = make_og.generate([(g["slug"], g["title"], g["category"]) for g in guides]
+                         + [("city-" + c["slug"], c["title"], "Services") for c in load_cities()])
+    print(f"share images: {n} new or changed")
     shutil.copytree(ROOT / "static", OUT / "assets")
     shutil.copy(ROOT / "static" / "favicon.svg", OUT / "favicon.svg")
-    guides = load_guides()
     links = load_links()
     global DEALS_LIVE
     DEALS_LIVE = any(has_deal(v) for v in links.values())
