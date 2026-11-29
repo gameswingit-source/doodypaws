@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T22:51:45",
+  "built": "2026-11-28T23:27:45",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -8,7 +8,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2157,
+      "words": 2162,
       "affiliate_links": 0
     },
     {
@@ -19,6 +19,15 @@
       "updated": "2026-11-29",
       "words": 2093,
       "affiliate_links": 8
+    },
+    {
+      "slug": "why-is-my-dog-scooting",
+      "title": "Why Is My Dog Scooting? Causes, Warning Signs and What to Do",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2379,
+      "affiliate_links": 10
     },
     {
       "slug": "why-do-dogs-eat-poop",
@@ -35,7 +44,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1965,
+      "words": 1970,
       "affiliate_links": 0
     },
     {
@@ -134,7 +143,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2083,
+      "words": 2088,
       "affiliate_links": 1
     },
     {
@@ -143,7 +152,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1941,
+      "words": 1946,
       "affiliate_links": 10
     },
     {
@@ -179,7 +188,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2184,
+      "words": 2190,
       "affiliate_links": 14
     },
     {
@@ -224,7 +233,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2495,
+      "words": 2506,
       "affiliate_links": 15
     },
     {
@@ -262,6 +271,15 @@
       "updated": "2026-11-29",
       "words": 1637,
       "affiliate_links": 15
+    },
+    {
+      "slug": "best-anal-gland-supplements-for-dogs",
+      "title": "Best Anal Gland Supplements for Dogs: What Works and 8 Options Compared",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2209,
+      "affiliate_links": 18
     }
   ],
   "cities": [
