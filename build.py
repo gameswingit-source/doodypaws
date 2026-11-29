@@ -43,9 +43,13 @@ CATEGORIES = [
 CAT_SLUG = {name: slug for name, slug, _ in CATEGORIES}
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "table", "thead",
                 "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code",
-                "figure", "figcaption", "img"}
+                "figure", "figcaption", "img", "s"}
 META_RE = re.compile(r"^\s*<!--meta\s*(\{.*?\})\s*-->", re.S)
 AFF_RE = re.compile(r"\{\{aff:([a-z0-9-]+)\}\}")
+# {{gear:key|Short label|One-line note}} becomes a small product card (with a photo when the link has "image")
+DEALS_LIVE = False
+GEAR_RE = re.compile(r"\{\{gear:([a-z0-9-]+)\|([^|}]+)\|([^}]+)\}\}")
+PICK_RE = re.compile(r'(<div class="pick">\s*<h3>.*?</h3>)(.*?</div>)', re.S)
 H2_RE = re.compile(r"<h2>(.*?)</h2>", re.S)
 TAG_RE = re.compile(r"<\s*([a-zA-Z0-9]+)")
 WARNINGS = []
@@ -99,8 +103,75 @@ def load_links():
         for k, v in json.loads(f.read_text(encoding="utf-8")).items():
             if k in links and links[k]["url"] != v["url"]:
                 WARNINGS.append(f"duplicate affiliate key '{k}' in {f.name}")
+            v["guide"] = f.stem.split(".", 1)[1]
             links[k] = v
+    apply_amazon(links)
     return links
+
+
+def apply_amazon(links):
+    # Attach live Creators API data (photo, price, deal) from tools/amazon_sync.py, if it's recent.
+    f = ROOT / "data" / "amazon.json"
+    if not f.exists():
+        return
+    data = json.loads(f.read_text(encoding="utf-8"))
+    try:
+        age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(
+            data["fetched"].replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return
+    if age > datetime.timedelta(hours=24):
+        WARNINGS.append("data/amazon.json is over 24 hours old; prices and photos left off")
+        return
+    for v in links.values():
+        rec = data.get("items", {}).get(v.get("asin") or "")
+        if rec:
+            v["live"] = rec
+            if rec.get("image"):
+                v["image"] = rec["image"]
+
+
+def fmt_ts(ts):
+    d = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    return f"{d.strftime('%b')} {d.day}, {d.year}, {d.strftime('%I:%M %p').lstrip('0')} UTC"
+
+
+def price_html(v):
+    # Amazon price line with the required as-of time. Pages hide it once it's 24 hours old.
+    live = v.get("live") or {}
+    if not live.get("price") or not live.get("available", True):
+        return ""
+    bits = [f'<span class="price">{esc(live["price"])}</span>']
+    if live.get("savings_pct") and live.get("was"):
+        bits.append(f'<s class="was">{esc(live["was"])}</s><span class="save">Save {int(live["savings_pct"])}%</span>')
+    if live.get("deal"):
+        bits.append(f'<span class="deal-badge">{esc(live["deal"])}</span>')
+    return (f'<p class="price-line" data-ts="{esc(live["fetched"])}">{" ".join(bits)}'
+            f'<span class="asof">Amazon price as of {fmt_ts(live["fetched"])}. '
+            f'<a href="/affiliate-disclosure/#prices">Details</a></span></p>')
+
+
+def has_deal(v):
+    live = v.get("live") or {}
+    return bool(live.get("price") and live.get("available", True) and (live.get("deal") or live.get("savings_pct")))
+
+
+def link_url(v):
+    # Live API links are used as-is (Amazon asks that their parameters aren't edited).
+    # A link with an "asin" goes straight to the product page; otherwise use its url.
+    if (v.get("live") or {}).get("url"):
+        return v["live"]["url"]
+    if v.get("asin"):
+        return f"https://www.amazon.com/dp/{v['asin']}"
+    return v["url"]
+
+
+def product_img(v, cls):
+    # "image" must come from Amazon's Creators API (or another licensed source), never a copied file.
+    if not v.get("image"):
+        return ""
+    return (f'<img class="{cls}" src="{esc(v["image"])}" alt="{esc(v["name"])}" '
+            f'loading="lazy" width="160" height="160">')
 
 
 def tag_url(url):
@@ -119,7 +190,28 @@ def prepare_body(g, links):
         k = m.group(1)
         if k not in links:
             sys.exit(f"{g['slug']}: unknown affiliate key '{k}' (add it to data/links.*.json)")
-        return esc(tag_url(links[k]["url"]))
+        v = links[k]
+        return esc(v["live"]["url"] if (v.get("live") or {}).get("url") else tag_url(link_url(v)))
+
+    def gear(m):
+        k, label, note = m.groups()
+        if k not in links:
+            sys.exit(f"{g['slug']}: unknown affiliate key '{k}' (add it to data/links.*.json)")
+        return (f'<div class="gear-item">{product_img(links[k], "gear-img")}'
+                f'<p class="gear-label">{label.strip()}</p><p class="gear-name">{esc(links[k]["name"])}</p>'
+                f'<p class="gear-note">{note.strip()}</p>{price_html(links[k])}'
+                f'<a class="btn btn-sm" href="{{{{aff:{k}}}}}" rel="sponsored nofollow noopener" target="_blank">'
+                f'Check price on Amazon</a></div>')
+
+    body = GEAR_RE.sub(gear, body)
+
+    def pick_img(m):
+        k = AFF_RE.search(m.group(0))
+        v = links.get(k.group(1), {}) if k else {}
+        extra = product_img(v, "pick-img") + price_html(v)
+        return m.group(1) + extra + m.group(2) if extra else m.group(0)
+
+    body = PICK_RE.sub(pick_img, body)
 
     if AFF_RE.search(body) and "commission" not in body[:600]:
         body = ('<div class="callout"><p>Doody Paws may earn a commission if you buy through links on this page, '
@@ -182,6 +274,9 @@ def head_extras():
                    f"gtag('js',new Date());gtag('config','{gid}');"
                    "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~=\"sponsored\"]');"
                    "if(a){gtag('event','affiliate_click',{link_url:a.href,link_text:a.textContent.trim().slice(0,80)});}});</script>")
+    out.append("<script>document.addEventListener('DOMContentLoaded',function(){"
+               "document.querySelectorAll('[data-ts]').forEach(function(el){"
+               "if(Date.now()-Date.parse(el.getAttribute('data-ts'))>864e5)el.remove();});});</script>")
     if CFG.get("adsense_client"):
         out.append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
                    f'{esc(CFG["adsense_client"])}" crossorigin="anonymous"></script>')
@@ -265,7 +360,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
       <p class="muted">{esc(CFG['tagline'])}. Researched guides for dog owners who'd rather not step in it.</p>
     </div>
     <nav class="footer-links" aria-label="Site">
-      <a href="/guides/">All guides</a>{'<a href="/quote/">Find a scooper</a>' if CFG.get("contact_email") else ''}<a href="/pooper-scooper-services/">Services by city</a><a href="/about/">About</a>
+      <a href="/guides/">All guides</a>{'<a href="/quote/">Find a scooper</a>' if CFG.get("contact_email") else ''}{'<a href="/deals/">Deals</a>' if DEALS_LIVE else ''}<a href="/pooper-scooper-services/">Services by city</a><a href="/about/">About</a>
       <a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a>
     </nav>
   </div>
@@ -540,11 +635,39 @@ def build_pages():
                                      noindex=bool(p.get("noindex"))))
 
 
-def build_extras(guides, cities=()):
+def build_deals(links, guides):
+    # /deals/ lists every pick with a live Amazon discount. Skipped entirely when there are none.
+    titles = {g["slug"]: g["title"] for g in guides}
+    seen, cards = set(), []
+    for k, v in sorted(links.items(), key=lambda kv: -int((kv[1].get("live") or {}).get("savings_pct") or 0)):
+        if not has_deal(v) or v.get("asin") in seen or v["guide"] not in titles:
+            continue
+        seen.add(v.get("asin"))
+        cards.append(
+            f'<div class="gear-item" data-ts="{esc(v["live"]["fetched"])}">{product_img(v, "gear-img")}'
+            f'<p class="gear-name">{esc(v["name"])}</p>'
+            f'<p class="gear-note">Featured in <a href="/guides/{v["guide"]}/">{esc(titles[v["guide"]])}</a></p>'
+            f'{price_html(v)}<a class="btn btn-sm" href="{esc(link_url(v))}" rel="sponsored nofollow noopener" '
+            f'target="_blank">See the deal on Amazon</a></div>')
+    if not cards:
+        return False
+    main = (f'<article class="wrap article"><h1>Deals on products we recommend</h1><div class="prose">'
+            f'<p>{disclosure_line()}</p><p>These are picks from our guides that are discounted on Amazon right now. '
+            f'Prices update daily and can change at any time, so check the price on Amazon before you buy.</p>'
+            f'<div class="gear">{"".join(cards)}</div></div></article>')
+    write("/deals/", page("/deals/", "Deals on dog products we recommend",
+                          "Today's Amazon discounts on the poop bags, scoopers, cleaners and supplements picked in our guides.",
+                          main))
+    return True
+
+
+def build_extras(guides, cities=(), deals=False):
     today = datetime.date.today().isoformat()
     urls = [("/", today), ("/guides/", today)] + [(f"/guides/{g['slug']}/", g["updated"]) for g in guides]
     if cities:
         urls += [(CITY_BASE, today)] + [(f"{CITY_BASE}{c['slug']}/", c["updated"]) for c in cities]
+    if deals:
+        urls.append(("/deals/", today))
     urls += [(f"/{f.stem}/", today) for f in sorted((ROOT / "content" / "pages").glob("*.html"))
              if not read_meta_file(f).get("noindex")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -584,6 +707,8 @@ def main():
     shutil.copy(ROOT / "static" / "favicon.svg", OUT / "favicon.svg")
     guides = load_guides()
     links = load_links()
+    global DEALS_LIVE
+    DEALS_LIVE = any(has_deal(v) for v in links.values())
     build_home(guides)
     build_guides_index(guides)
     for g in guides:
@@ -593,11 +718,12 @@ def main():
         build_city(c, cities, guides, links)
     build_city_hub(cities)
     build_pages()
-    build_extras(guides, cities)
+    deals = build_deals(links, guides)
+    build_extras(guides, cities, deals)
     stats = {"built": datetime.datetime.now().isoformat(timespec="seconds"), "base_url": BASE_URL,
              "guides": [{"slug": g["slug"], "title": g["title"], "category": g["category"], "date": g["date"],
                          "updated": g["updated"], "words": len(strip_tags(g["body"]).split()),
-                         "affiliate_links": len(AFF_RE.findall(g["body"]))} for g in guides],
+                         "affiliate_links": len(AFF_RE.findall(g["body"])) + len(GEAR_RE.findall(g["body"]))} for g in guides],
              "cities": [{"slug": c["slug"], "city": c["city"], "words": len(strip_tags(c["body"]).split())}
                         for c in cities]}
     (ROOT / "data").mkdir(exist_ok=True)

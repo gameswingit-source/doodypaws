@@ -1,0 +1,35 @@
+name: Daily Amazon prices
+
+# Refreshes product photos, prices and deals from Amazon's Creators API, rebuilds the site
+# and publishes it. Does nothing until the two repository secrets below are added.
+on:
+  schedule:
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull prices from Amazon
+        env:
+          AMAZON_CREATORS_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_CLIENT_ID }}
+          AMAZON_CREATORS_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_CLIENT_SECRET }}
+        run: python tools/amazon_sync.py
+      - name: Rebuild and publish
+        run: |
+          if [ ! -f data/amazon.json ]; then echo "No Amazon data yet"; exit 0; fi
+          python build.py
+          git config user.name "doodypaws-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/amazon.json data/build-stats.json docs
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily Amazon price refresh"
+          git push

@@ -1,8 +1,30 @@
 {
-  "di-pawtect-pads": {"name": "Pet Parents Pawtect Pads (washable pee pads)", "url": "https://www.amazon.com/s?k=Pet%20Parents%20Pawtect%20Pads%20washable"},
-  "di-kuranda-bed": {"name": "Kuranda elevated dog bed with outdoor mesh", "url": "https://www.amazon.com/s?k=Kuranda%20dog%20bed%20outdoor%20mesh"},
-  "di-earth-rated-wipes": {"name": "Earth Rated Unscented Dog Wipes", "url": "https://www.amazon.com/s?k=Earth%20Rated%20unscented%20dog%20wipes"},
-  "di-paw-inspired-male-wraps": {"name": "Paw Inspired Washable Male Wraps (belly bands)", "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band"},
-  "di-hartz-comfitables": {"name": "Hartz Comfitables Dog Diapers", "url": "https://www.amazon.com/s?k=Hartz%20Comfitables%20dog%20diapers"},
-  "di-rocco-roxie": {"name": "Rocco & Roxie Professional Strength Stain & Odor Eliminator", "url": "https://www.amazon.com/s?k=Rocco%20%26%20Roxie%20Professional%20Strength%20Stain%20%26%20Odor%20Eliminator"}
+  "di-pawtect-pads": {
+    "name": "Pet Parents Pawtect Pads (washable pee pads)",
+    "url": "https://www.amazon.com/s?k=Pet%20Parents%20Pawtect%20Pads%20washable",
+    "asin": "B07DZSF2C2"
+  },
+  "di-kuranda-bed": {
+    "name": "Kuranda elevated dog bed with outdoor mesh",
+    "url": "https://www.amazon.com/s?k=Kuranda%20dog%20bed%20outdoor%20mesh"
+  },
+  "di-earth-rated-wipes": {
+    "name": "Earth Rated Unscented Dog Wipes",
+    "url": "https://www.amazon.com/s?k=Earth%20Rated%20unscented%20dog%20wipes",
+    "asin": "B07NHL31CC"
+  },
+  "di-paw-inspired-male-wraps": {
+    "name": "Paw Inspired Washable Male Wraps (belly bands)",
+    "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band",
+    "asin": "B0791BP9NN"
+  },
+  "di-hartz-comfitables": {
+    "name": "Hartz Comfitables Dog Diapers",
+    "url": "https://www.amazon.com/s?k=Hartz%20Comfitables%20dog%20diapers"
+  },
+  "di-rocco-roxie": {
+    "name": "Rocco & Roxie Professional Strength Stain & Odor Eliminator",
+    "url": "https://www.amazon.com/s?k=Rocco%20%26%20Roxie%20Professional%20Strength%20Stain%20%26%20Odor%20Eliminator",
+    "asin": "B00CKFL93K"
+  }
 }

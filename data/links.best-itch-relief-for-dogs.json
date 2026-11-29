@@ -1,38 +1,47 @@
 {
   "ir-douxo-s3-calm": {
     "name": "Douxo S3 CALM Shampoo for Dogs and Cats",
-    "url": "https://www.amazon.com/s?k=Douxo%20S3%20CALM%20Shampoo%20for%20Dogs%20and%20Cats"
+    "url": "https://www.amazon.com/s?k=Douxo%20S3%20CALM%20Shampoo%20for%20Dogs%20and%20Cats",
+    "asin": "B09478KGJZ"
   },
   "ir-epi-soothe": {
     "name": "Virbac Epi-Soothe Oatmeal Shampoo",
-    "url": "https://www.amazon.com/s?k=Virbac%20Epi-Soothe%20Oatmeal%20Shampoo"
+    "url": "https://www.amazon.com/s?k=Virbac%20Epi-Soothe%20Oatmeal%20Shampoo",
+    "asin": "B0019I2UDC"
   },
   "ir-earthbath-oatmeal": {
     "name": "Earthbath Oatmeal & Aloe Shampoo",
-    "url": "https://www.amazon.com/s?k=Earthbath%20Oatmeal%20%26%20Aloe%20Shampoo"
+    "url": "https://www.amazon.com/s?k=Earthbath%20Oatmeal%20%26%20Aloe%20Shampoo",
+    "asin": "B0002IEYIE"
   },
   "ir-davis-hydrocortisone": {
     "name": "Davis Hydrocortisone Spray for Dogs and Cats",
-    "url": "https://www.amazon.com/s?k=Davis%20Hydrocortisone%20Spray%20for%20Dogs%20and%20Cats"
+    "url": "https://www.amazon.com/s?k=Davis%20Hydrocortisone%20Spray%20for%20Dogs%20and%20Cats",
+    "asin": "B00JHPBDX2"
   },
   "ir-zymox-hc": {
     "name": "Zymox Topical Spray with Hydrocortisone",
-    "url": "https://www.amazon.com/s?k=Zymox%20Topical%20Spray%20with%20Hydrocortisone"
+    "url": "https://www.amazon.com/s?k=Zymox%20Topical%20Spray%20with%20Hydrocortisone",
+    "asin": "B000RI3E5I"
   },
   "ir-miconahex-wipes": {
     "name": "MiconaHex+Triz Wipes",
-    "url": "https://www.amazon.com/s?k=MiconaHex%2BTriz%20Wipes"
+    "url": "https://www.amazon.com/s?k=MiconaHex%2BTriz%20Wipes",
+    "asin": "B0CKKHP5TX"
   },
   "ir-curaseb-wipes": {
     "name": "Curaseb Medicated Wipes for Dogs",
-    "url": "https://www.amazon.com/s?k=Curaseb%20Medicated%20Wipes%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Curaseb%20Medicated%20Wipes%20for%20Dogs",
+    "asin": "B01J972CWI"
   },
   "ir-vetericyn-hot-spot": {
     "name": "Vetericyn Plus Antimicrobial Hot Spot Spray",
-    "url": "https://www.amazon.com/s?k=Vetericyn%20Plus%20Antimicrobial%20Hot%20Spot%20Spray"
+    "url": "https://www.amazon.com/s?k=Vetericyn%20Plus%20Antimicrobial%20Hot%20Spot%20Spray",
+    "asin": "B0036YPVOC"
   },
   "ir-burts-bees-itch": {
     "name": "Burt's Bees for Dogs Itch Soothing Spray with Honeysuckle",
-    "url": "https://www.amazon.com/s?k=Burt%27s%20Bees%20for%20Dogs%20Itch%20Soothing%20Spray%20with%20Honeysuckle"
+    "url": "https://www.amazon.com/s?k=Burt%27s%20Bees%20for%20Dogs%20Itch%20Soothing%20Spray%20with%20Honeysuckle",
+    "asin": "B00CEY5A50"
   }
 }

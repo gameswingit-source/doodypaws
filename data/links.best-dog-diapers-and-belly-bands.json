@@ -1,10 +1,37 @@
 {
-  "dd-paw-inspired-male-wraps": {"name": "Paw Inspired Washable Male Wraps (belly bands)", "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band"},
-  "dd-wee-wee-male-wraps": {"name": "Wee-Wee Disposable Male Dog Wraps", "url": "https://www.amazon.com/s?k=Wee-Wee%20disposable%20male%20dog%20wraps"},
-  "dd-hartz-comfitables": {"name": "Hartz Comfitables Dog Diapers", "url": "https://www.amazon.com/s?k=Hartz%20Comfitables%20dog%20diapers"},
-  "dd-wee-wee-diapers": {"name": "Wee-Wee Disposable Dog Diapers", "url": "https://www.amazon.com/s?k=Wee-Wee%20disposable%20dog%20diapers"},
-  "dd-simple-solution-washable": {"name": "Simple Solution Washable Female Dog Diaper", "url": "https://www.amazon.com/s?k=Simple%20Solution%20washable%20female%20dog%20diaper"},
-  "dd-paw-inspired-disposable": {"name": "Paw Inspired Disposable Dog Diapers", "url": "https://www.amazon.com/s?k=Paw%20Inspired%20disposable%20dog%20diapers"},
-  "dd-liners": {"name": "Disposable dog diaper liners", "url": "https://www.amazon.com/s?k=dog%20diaper%20liners%20disposable"},
-  "dd-dog-wipes": {"name": "Unscented dog wipes", "url": "https://www.amazon.com/s?k=unscented%20dog%20wipes"}
+  "dd-paw-inspired-male-wraps": {
+    "name": "Paw Inspired Washable Male Wraps (belly bands)",
+    "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band",
+    "asin": "B0791BP9NN"
+  },
+  "dd-wee-wee-male-wraps": {
+    "name": "Wee-Wee Disposable Male Dog Wraps",
+    "url": "https://www.amazon.com/s?k=Wee-Wee%20disposable%20male%20dog%20wraps"
+  },
+  "dd-hartz-comfitables": {
+    "name": "Hartz Comfitables Dog Diapers",
+    "url": "https://www.amazon.com/s?k=Hartz%20Comfitables%20dog%20diapers"
+  },
+  "dd-wee-wee-diapers": {
+    "name": "Wee-Wee Disposable Dog Diapers",
+    "url": "https://www.amazon.com/s?k=Wee-Wee%20disposable%20dog%20diapers"
+  },
+  "dd-simple-solution-washable": {
+    "name": "Simple Solution Washable Female Dog Diaper",
+    "url": "https://www.amazon.com/s?k=Simple%20Solution%20washable%20female%20dog%20diaper",
+    "asin": "B0009YWIMA"
+  },
+  "dd-paw-inspired-disposable": {
+    "name": "Paw Inspired Disposable Dog Diapers",
+    "url": "https://www.amazon.com/s?k=Paw%20Inspired%20disposable%20dog%20diapers",
+    "asin": "B01BYCRIG6"
+  },
+  "dd-liners": {
+    "name": "Disposable dog diaper liners",
+    "url": "https://www.amazon.com/s?k=dog%20diaper%20liners%20disposable"
+  },
+  "dd-dog-wipes": {
+    "name": "Unscented dog wipes",
+    "url": "https://www.amazon.com/s?k=unscented%20dog%20wipes"
+  }
 }

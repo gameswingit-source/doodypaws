@@ -1,22 +1,27 @@
 {
   "ws-zero-waste-usa-sentry": {
     "name": "Zero Waste USA Sentry Dog Station",
-    "url": "https://www.amazon.com/s?k=Zero%20Waste%20USA%20Sentry%20Dog%20Station"
+    "url": "https://www.amazon.com/s?k=Zero%20Waste%20USA%20Sentry%20Dog%20Station",
+    "asin": "B09DZ3VLHN"
   },
   "ws-dogipot-aluminum-station": {
     "name": "DOGIPOT 1003A-L All Aluminum Pet Station",
-    "url": "https://www.amazon.com/s?k=DOGIPOT%201003A-L%20Aluminum%20Pet%20Station"
+    "url": "https://www.amazon.com/s?k=DOGIPOT%201003A-L%20Aluminum%20Pet%20Station",
+    "asin": "B0D6GB9D3B"
   },
   "ws-pwe-superior-station": {
     "name": "Pet Waste Eliminator Superior Pet Waste Station",
-    "url": "https://www.amazon.com/s?k=Pet%20Waste%20Eliminator%20Superior%20Pet%20Waste%20Station"
+    "url": "https://www.amazon.com/s?k=Pet%20Waste%20Eliminator%20Superior%20Pet%20Waste%20Station",
+    "asin": "B0044ZE0BM"
   },
   "ws-dogipot-junior-dispenser": {
     "name": "DOGIPOT 1002-2 Aluminum Junior Bag Dispenser",
-    "url": "https://www.amazon.com/s?k=DOGIPOT%201002-2%20Aluminum%20Junior%20Bag%20Dispenser"
+    "url": "https://www.amazon.com/s?k=DOGIPOT%201002-2%20Aluminum%20Junior%20Bag%20Dispenser",
+    "asin": "B00VHYN0TG"
   },
   "ws-pwe-dispenser-box": {
     "name": "Pet Waste Eliminator Aluminum Dispenser Box",
-    "url": "https://www.amazon.com/s?k=Pet%20Waste%20Eliminator%20Aluminum%20Dispenser%20Box"
+    "url": "https://www.amazon.com/s?k=Pet%20Waste%20Eliminator%20Aluminum%20Dispenser%20Box",
+    "asin": "B0FH2TTB85"
   }
 }

@@ -1,22 +1,27 @@
 {
   "cn-nummy-tum-tum": {
     "name": "Nummy Tum-Tum Organic Pumpkin Puree",
-    "url": "https://www.amazon.com/s?k=Nummy%20Tum-Tum%20Organic%20Pumpkin%20Puree"
+    "url": "https://www.amazon.com/s?k=Nummy%20Tum-Tum%20Organic%20Pumpkin%20Puree",
+    "asin": "B00BZMAPJ8"
   },
   "cn-libbys-pumpkin": {
     "name": "Libby's 100% Pure Pumpkin",
-    "url": "https://www.amazon.com/s?k=Libby%27s%20100%25%20Pure%20Pumpkin"
+    "url": "https://www.amazon.com/s?k=Libby%27s%20100%25%20Pure%20Pumpkin",
+    "asin": "B000Q5I6VO"
   },
   "cn-vetasyl": {
     "name": "Virbac Vetasyl Fiber Capsules",
-    "url": "https://www.amazon.com/s?k=Virbac%20Vetasyl%20Fiber%20Capsules"
+    "url": "https://www.amazon.com/s?k=Virbac%20Vetasyl%20Fiber%20Capsules",
+    "asin": "B005B0OHDA"
   },
   "cn-weruva-pumpkin": {
     "name": "Weruva Pumpkin Patch Up Pumpkin Supplement",
-    "url": "https://www.amazon.com/s?k=Weruva%20Pumpkin%20Patch%20Up%20Pumpkin%20Supplement"
+    "url": "https://www.amazon.com/s?k=Weruva%20Pumpkin%20Patch%20Up%20Pumpkin%20Supplement",
+    "asin": "B00NMPY8YO"
   },
   "cn-drinkwell-platinum": {
     "name": "PetSafe Drinkwell Platinum Pet Fountain",
-    "url": "https://www.amazon.com/s?k=PetSafe%20Drinkwell%20Platinum%20Pet%20Fountain"
+    "url": "https://www.amazon.com/s?k=PetSafe%20Drinkwell%20Platinum%20Pet%20Fountain",
+    "asin": "B000L3XYZ4"
   }
 }

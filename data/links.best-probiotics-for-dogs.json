@@ -1,19 +1,23 @@
 {
   "pb-fortiflora": {
     "name": "Purina Pro Plan Veterinary Supplements FortiFlora Canine Probiotic",
-    "url": "https://www.amazon.com/s?k=Purina%20Pro%20Plan%20Veterinary%20Supplements%20FortiFlora%20Canine%20Probiotic"
+    "url": "https://www.amazon.com/s?k=Purina%20Pro%20Plan%20Veterinary%20Supplements%20FortiFlora%20Canine%20Probiotic",
+    "asin": "B00XEVJB84"
   },
   "pb-proviable-dc": {
     "name": "Nutramax Proviable-DC Capsules for Dogs",
-    "url": "https://www.amazon.com/s?k=Nutramax%20Proviable-DC%20Capsules%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Nutramax%20Proviable-DC%20Capsules%20for%20Dogs",
+    "asin": "B007HDRDL2"
   },
   "pb-visbiome-vet": {
     "name": "Visbiome Vet Advanced GI Care",
-    "url": "https://www.amazon.com/s?k=Visbiome%20Vet%20Advanced%20GI%20Care"
+    "url": "https://www.amazon.com/s?k=Visbiome%20Vet%20Advanced%20GI%20Care",
+    "asin": "B0FM69CW48"
   },
   "pb-native-pet": {
     "name": "Native Pet Probiotic Powder for Dogs",
-    "url": "https://www.amazon.com/s?k=Native%20Pet%20Probiotic%20Powder%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Native%20Pet%20Probiotic%20Powder%20for%20Dogs",
+    "asin": "B08JD12FLY"
   },
   "pb-zesty-paws": {
     "name": "Zesty Paws Probiotic Bites for Dogs",
@@ -21,6 +25,7 @@
   },
   "pb-petlab": {
     "name": "PetLab Co Probiotic Chews for Dogs",
-    "url": "https://www.amazon.com/s?k=PetLab%20Co%20Probiotic%20Chews%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=PetLab%20Co%20Probiotic%20Chews%20for%20Dogs",
+    "asin": "B089XVJHFK"
   }
 }

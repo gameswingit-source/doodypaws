@@ -9,14 +9,17 @@
   },
   "al-rc-hydrolyzed": {
     "name": "Royal Canin Veterinary Diet Hydrolyzed Protein HP Dry Dog Food",
-    "url": "https://www.amazon.com/s?k=Royal%20Canin%20Veterinary%20Diet%20Hydrolyzed%20Protein%20HP%20Dry%20Dog%20Food"
+    "url": "https://www.amazon.com/s?k=Royal%20Canin%20Veterinary%20Diet%20Hydrolyzed%20Protein%20HP%20Dry%20Dog%20Food",
+    "asin": "B004UJZB4M"
   },
   "al-comfy-cone": {
     "name": "All Four Paws Comfy Cone E-Collar for Dogs",
-    "url": "https://www.amazon.com/s?k=All%20Four%20Paws%20Comfy%20Cone%20E-Collar%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=All%20Four%20Paws%20Comfy%20Cone%20E-Collar%20for%20Dogs",
+    "asin": "B002MVUW3U"
   },
   "al-paw-soother": {
     "name": "Natural Dog Company Paw Soother",
-    "url": "https://www.amazon.com/s?k=Natural%20Dog%20Company%20Paw%20Soother"
+    "url": "https://www.amazon.com/s?k=Natural%20Dog%20Company%20Paw%20Soother",
+    "asin": "B00TP0SZ6M"
   }
 }

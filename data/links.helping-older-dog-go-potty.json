@@ -1,11 +1,43 @@
 {
-  "od-help-em-up": {"name": "Help 'Em Up Harness", "url": "https://www.amazon.com/s?k=Help%20Em%20Up%20Harness%20dog"},
-  "od-gingerlead": {"name": "GingerLead Dog Support and Rehabilitation Harness", "url": "https://www.amazon.com/s?k=GingerLead%20dog%20support%20rehabilitation%20harness"},
-  "od-ruffwear-web-master": {"name": "Ruffwear Web Master Harness with Handle", "url": "https://www.amazon.com/s?k=Ruffwear%20Web%20Master%20harness"},
-  "od-toegrips": {"name": "Dr. Buzby's ToeGrips for Dogs", "url": "https://www.amazon.com/s?k=Dr%20Buzby%27s%20ToeGrips%20for%20dogs"},
-  "od-pawz-boots": {"name": "PawZ Rubber Dog Boots", "url": "https://www.amazon.com/s?k=PawZ%20rubber%20dog%20boots"},
-  "od-petsafe-cozyup-ramp": {"name": "PetSafe CozyUp Bed Ramp", "url": "https://www.amazon.com/s?k=PetSafe%20CozyUp%20bed%20ramp"},
-  "od-washable-runner": {"name": "Machine-washable non-slip runner rug", "url": "https://www.amazon.com/s?k=machine%20washable%20non%20slip%20runner%20rug%20rubber%20backing"},
-  "od-paw-inspired-male-wraps": {"name": "Paw Inspired Washable Male Wraps (belly bands)", "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band"},
-  "od-rocco-roxie": {"name": "Rocco & Roxie Professional Strength Stain & Odor Eliminator", "url": "https://www.amazon.com/s?k=Rocco%20%26%20Roxie%20Professional%20Strength%20Stain%20%26%20Odor%20Eliminator"}
+  "od-help-em-up": {
+    "name": "Help 'Em Up Harness",
+    "url": "https://www.amazon.com/s?k=Help%20Em%20Up%20Harness%20dog"
+  },
+  "od-gingerlead": {
+    "name": "GingerLead Dog Support and Rehabilitation Harness",
+    "url": "https://www.amazon.com/s?k=GingerLead%20dog%20support%20rehabilitation%20harness"
+  },
+  "od-ruffwear-web-master": {
+    "name": "Ruffwear Web Master Harness with Handle",
+    "url": "https://www.amazon.com/s?k=Ruffwear%20Web%20Master%20harness",
+    "asin": "B0HMT9L824"
+  },
+  "od-toegrips": {
+    "name": "Dr. Buzby's ToeGrips for Dogs",
+    "url": "https://www.amazon.com/s?k=Dr%20Buzby%27s%20ToeGrips%20for%20dogs"
+  },
+  "od-pawz-boots": {
+    "name": "PawZ Rubber Dog Boots",
+    "url": "https://www.amazon.com/s?k=PawZ%20rubber%20dog%20boots",
+    "asin": "B001J22876"
+  },
+  "od-petsafe-cozyup-ramp": {
+    "name": "PetSafe CozyUp Bed Ramp",
+    "url": "https://www.amazon.com/s?k=PetSafe%20CozyUp%20bed%20ramp",
+    "asin": "B00JKEW9DI"
+  },
+  "od-washable-runner": {
+    "name": "Machine-washable non-slip runner rug",
+    "url": "https://www.amazon.com/s?k=machine%20washable%20non%20slip%20runner%20rug%20rubber%20backing"
+  },
+  "od-paw-inspired-male-wraps": {
+    "name": "Paw Inspired Washable Male Wraps (belly bands)",
+    "url": "https://www.amazon.com/s?k=Paw%20Inspired%20washable%20male%20wraps%20belly%20band",
+    "asin": "B0791BP9NN"
+  },
+  "od-rocco-roxie": {
+    "name": "Rocco & Roxie Professional Strength Stain & Odor Eliminator",
+    "url": "https://www.amazon.com/s?k=Rocco%20%26%20Roxie%20Professional%20Strength%20Stain%20%26%20Odor%20Eliminator",
+    "asin": "B00CKFL93K"
+  }
 }

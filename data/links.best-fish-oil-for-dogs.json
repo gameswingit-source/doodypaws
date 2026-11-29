@@ -1,11 +1,13 @@
 {
   "fo-welactin-liquid": {
     "name": "Nutramax Welactin Omega-3 Liquid for Dogs",
-    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Liquid%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Liquid%20for%20Dogs",
+    "asin": "B001FB6ECQ"
   },
   "fo-nordic-pet": {
     "name": "Nordic Naturals Omega-3 Pet Liquid",
-    "url": "https://www.amazon.com/s?k=Nordic%20Naturals%20Omega-3%20Pet%20Liquid"
+    "url": "https://www.amazon.com/s?k=Nordic%20Naturals%20Omega-3%20Pet%20Liquid",
+    "asin": "B007ZTL3ZK"
   },
   "fo-grizzly": {
     "name": "Grizzly Salmon Plus Omega-3 Oil for Dogs",
@@ -13,14 +15,17 @@
   },
   "fo-welactin-softgels": {
     "name": "Nutramax Welactin Omega-3 Softgels for Dogs",
-    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Softgels%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Softgels%20for%20Dogs",
+    "asin": "B001L1BM2W"
   },
   "fo-zesty-fish-oil": {
     "name": "Zesty Paws Wild Alaskan Fish Oil for Dogs",
-    "url": "https://www.amazon.com/s?k=Zesty%20Paws%20Wild%20Alaskan%20Fish%20Oil%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Zesty%20Paws%20Wild%20Alaskan%20Fish%20Oil%20for%20Dogs",
+    "asin": "B0C9MWMH9G"
   },
   "fo-pethonesty": {
     "name": "PetHonesty Wild Caught Omega-3 Fish Oil",
-    "url": "https://www.amazon.com/s?k=PetHonesty%20Wild%20Caught%20Omega-3%20Fish%20Oil"
+    "url": "https://www.amazon.com/s?k=PetHonesty%20Wild%20Caught%20Omega-3%20Fish%20Oil",
+    "asin": "B0929TKDDQ"
   }
 }

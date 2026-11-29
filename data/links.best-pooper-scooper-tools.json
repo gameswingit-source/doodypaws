@@ -1,15 +1,18 @@
 {
   "arm-hammer-swivel-bin-rake": {
     "name": "Arm & Hammer Swivel Bin & Rake Pooper Scooper",
-    "url": "https://www.amazon.com/s?k=Arm%20%26%20Hammer%20Swivel%20Bin%20%26%20Rake%20Pooper%20Scooper"
+    "url": "https://www.amazon.com/s?k=Arm%20%26%20Hammer%20Swivel%20Bin%20%26%20Rake%20Pooper%20Scooper",
+    "asin": "B008FNKQSU"
   },
   "four-paws-rake-pan": {
     "name": "Four Paws Wee-Wee Stainless Steel Rake & Pan",
-    "url": "https://www.amazon.com/s?k=Four%20Paws%20Wee-Wee%20Stainless%20Steel%20Rake%20%26%20Pan"
+    "url": "https://www.amazon.com/s?k=Four%20Paws%20Wee-Wee%20Stainless%20Steel%20Rake%20%26%20Pan",
+    "asin": "B0002AT450"
   },
   "petmate-aluminum-spade-pan": {
     "name": "Petmate Clean Response Aluminum Spade & Pan",
-    "url": "https://www.amazon.com/s?k=Petmate%20Clean%20Response%20Aluminum%20Spade%20%26%20Pan"
+    "url": "https://www.amazon.com/s?k=Petmate%20Clean%20Response%20Aluminum%20Spade%20%26%20Pan",
+    "asin": "B00L68MZYO"
   },
   "dogit-clean-jawz": {
     "name": "Dogit Clean Jawz Waste Scooper Grass & Gravel",
@@ -17,10 +20,12 @@
   },
   "gogo-stik-xp-pro": {
     "name": "GoGo Stik XP Pro Pooper Scooper",
-    "url": "https://www.amazon.com/s?k=GoGo%20Stik%20XP%20Pro%20Pooper%20Scooper"
+    "url": "https://www.amazon.com/s?k=GoGo%20Stik%20XP%20Pro%20Pooper%20Scooper",
+    "asin": "B008437QCK"
   },
   "pawler-rake-xl-tray": {
     "name": "Pawler Metal Rake & XL Tray Pooper Scooper",
-    "url": "https://www.amazon.com/s?k=Pawler%20Metal%20Rake%20%26%20XL%20Tray%20Pooper%20Scooper"
+    "url": "https://www.amazon.com/s?k=Pawler%20Metal%20Rake%20%26%20XL%20Tray%20Pooper%20Scooper",
+    "asin": "B07ZSWFFZ6"
   }
 }

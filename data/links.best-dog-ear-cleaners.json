@@ -1,34 +1,42 @@
 {
   "ec-epi-otic-advanced": {
     "name": "Virbac Epi-Otic Advanced Ear Cleanser",
-    "url": "https://www.amazon.com/s?k=Virbac%20Epi-Otic%20Advanced%20Ear%20Cleanser"
+    "url": "https://www.amazon.com/s?k=Virbac%20Epi-Otic%20Advanced%20Ear%20Cleanser",
+    "asin": "B0056EAKUA"
   },
   "ec-trizultra-keto": {
     "name": "Dechra TrizULTRA+Keto Flush",
-    "url": "https://www.amazon.com/s?k=Dechra%20TrizULTRA%2BKeto%20Flush"
+    "url": "https://www.amazon.com/s?k=Dechra%20TrizULTRA%2BKeto%20Flush",
+    "asin": "B005GWUGV0"
   },
   "ec-malacetic-otic": {
     "name": "Dechra MalAcetic Otic Cleanser",
-    "url": "https://www.amazon.com/s?k=Dechra%20MalAcetic%20Otic%20Cleanser"
+    "url": "https://www.amazon.com/s?k=Dechra%20MalAcetic%20Otic%20Cleanser",
+    "asin": "B001FTXPO8"
   },
   "ec-zymox-ear-cleanser": {
     "name": "Zymox Enzymatic Ear Cleanser",
-    "url": "https://www.amazon.com/s?k=Zymox%20Enzymatic%20Ear%20Cleanser"
+    "url": "https://www.amazon.com/s?k=Zymox%20Enzymatic%20Ear%20Cleanser",
+    "asin": "B0064HTOVY"
   },
   "ec-petarmor-ear-rinse": {
     "name": "PetArmor Ear Rinse for Dogs and Cats",
-    "url": "https://www.amazon.com/s?k=PetArmor%20Ear%20Rinse%20for%20Dogs%20and%20Cats"
+    "url": "https://www.amazon.com/s?k=PetArmor%20Ear%20Rinse%20for%20Dogs%20and%20Cats",
+    "asin": "B0126F5SWG"
   },
   "ec-vetoquinol-ear-cleansing": {
     "name": "Vetoquinol Vet Solutions Ear Cleansing Solution",
-    "url": "https://www.amazon.com/s?k=Vetoquinol%20Vet%20Solutions%20Ear%20Cleansing%20Solution"
+    "url": "https://www.amazon.com/s?k=Vetoquinol%20Vet%20Solutions%20Ear%20Cleansing%20Solution",
+    "asin": "B000O5G1I6"
   },
   "ec-vetericyn-ear-rinse": {
     "name": "Vetericyn Plus All Animal Ear Rinse",
-    "url": "https://www.amazon.com/s?k=Vetericyn%20Plus%20All%20Animal%20Ear%20Rinse"
+    "url": "https://www.amazon.com/s?k=Vetericyn%20Plus%20All%20Animal%20Ear%20Rinse",
+    "asin": "B004QWZHOW"
   },
   "ec-douxo-micellar": {
     "name": "Douxo Micellar Solution",
-    "url": "https://www.amazon.com/s?k=Douxo%20Micellar%20Solution"
+    "url": "https://www.amazon.com/s?k=Douxo%20Micellar%20Solution",
+    "asin": "B07B1CPDD1"
   }
 }

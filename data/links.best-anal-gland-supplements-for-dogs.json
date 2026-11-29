@@ -1,34 +1,42 @@
 {
   "ag-metamucil-unflavored": {
     "name": "Metamucil Real Sugar Unflavored Coarse Psyllium Powder",
-    "url": "https://www.amazon.com/s?k=Metamucil%20Real%20Sugar%20Unflavored%20Coarse%20Psyllium%20Powder"
+    "url": "https://www.amazon.com/s?k=Metamucil%20Real%20Sugar%20Unflavored%20Coarse%20Psyllium%20Powder",
+    "asin": "B0013I4WJS"
   },
   "ag-bernies-perfect-poop": {
     "name": "Bernie's Perfect Poop Digestion Supplement for Dogs",
-    "url": "https://www.amazon.com/s?k=Bernie%27s%20Perfect%20Poop%20Digestion%20Supplement%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Bernie%27s%20Perfect%20Poop%20Digestion%20Supplement%20for%20Dogs",
+    "asin": "B07TM54XJD"
   },
   "ag-wondergland": {
     "name": "Native Pet Wondergland Anal Gland Supplement for Dogs",
-    "url": "https://www.amazon.com/s?k=Native%20Pet%20Wondergland%20Anal%20Gland%20Supplement%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Native%20Pet%20Wondergland%20Anal%20Gland%20Supplement%20for%20Dogs",
+    "asin": "B0DM2SRCYF"
   },
   "ag-scoot-stopper": {
     "name": "PetHonesty Scoot Stopper Chews for Dogs",
-    "url": "https://www.amazon.com/s?k=PetHonesty%20Scoot%20Stopper%20Chews%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=PetHonesty%20Scoot%20Stopper%20Chews%20for%20Dogs",
+    "asin": "B09MZR92CC"
   },
   "ag-glandex": {
     "name": "Glandex Anal Gland Soft Chews for Dogs",
-    "url": "https://www.amazon.com/s?k=Glandex%20Anal%20Gland%20Soft%20Chews%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Glandex%20Anal%20Gland%20Soft%20Chews%20for%20Dogs",
+    "asin": "B00ZJ5BJ74"
   },
   "ag-filaquin": {
     "name": "Nutramax Filaquin Anal Gland Soft Chews for Dogs",
-    "url": "https://www.amazon.com/s?k=Nutramax%20Filaquin%20Anal%20Gland%20Soft%20Chews%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Nutramax%20Filaquin%20Anal%20Gland%20Soft%20Chews%20for%20Dogs",
+    "asin": "B0FMTBWGBW"
   },
   "ag-zesty-scoot-away": {
     "name": "Zesty Paws Scoot Away Bites for Dogs",
-    "url": "https://www.amazon.com/s?k=Zesty%20Paws%20Scoot%20Away%20Bites%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Zesty%20Paws%20Scoot%20Away%20Bites%20for%20Dogs",
+    "asin": "B08WDWTB52"
   },
   "ag-welactin": {
     "name": "Nutramax Welactin Omega-3 Liquid for Dogs",
-    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Liquid%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Nutramax%20Welactin%20Omega-3%20Liquid%20for%20Dogs",
+    "asin": "B001FB6ECQ"
   }
 }

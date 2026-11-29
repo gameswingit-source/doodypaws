@@ -1,11 +1,13 @@
 {
   "sc-elanco-tapeworm": {
     "name": "Elanco Tapeworm Dewormer Praziquantel Tablets for Dogs",
-    "url": "https://www.amazon.com/s?k=Elanco%20Tapeworm%20Dewormer%20Praziquantel%20Tablets%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Elanco%20Tapeworm%20Dewormer%20Praziquantel%20Tablets%20for%20Dogs",
+    "asin": "B00PXM1ONW"
   },
   "sc-earth-rated-wipes": {
     "name": "Earth Rated Hypoallergenic Dog Grooming Wipes Unscented",
-    "url": "https://www.amazon.com/s?k=Earth%20Rated%20Hypoallergenic%20Dog%20Grooming%20Wipes%20Unscented"
+    "url": "https://www.amazon.com/s?k=Earth%20Rated%20Hypoallergenic%20Dog%20Grooming%20Wipes%20Unscented",
+    "asin": "B07NHL31CC"
   },
   "sc-rigid-cone": {
     "name": "Plastic Recovery Cone E-Collar for Dogs",
@@ -13,10 +15,12 @@
   },
   "sc-wahl-touch-up": {
     "name": "Wahl Cordless Battery Touch-Up Pet Trimmer",
-    "url": "https://www.amazon.com/s?k=Wahl%20Cordless%20Battery%20Touch-Up%20Pet%20Trimmer"
+    "url": "https://www.amazon.com/s?k=Wahl%20Cordless%20Battery%20Touch-Up%20Pet%20Trimmer",
+    "asin": "B08D6Z3GGL"
   },
   "sc-glandex": {
     "name": "Glandex Anal Gland Soft Chews for Dogs",
-    "url": "https://www.amazon.com/s?k=Glandex%20Anal%20Gland%20Soft%20Chews%20for%20Dogs"
+    "url": "https://www.amazon.com/s?k=Glandex%20Anal%20Gland%20Soft%20Chews%20for%20Dogs",
+    "asin": "B00ZJ5BJ74"
   }
 }

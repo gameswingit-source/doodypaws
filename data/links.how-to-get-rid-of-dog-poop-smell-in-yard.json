@@ -1,18 +1,22 @@
 {
   "simple-green-outdoor": {
     "name": "Simple Green Outdoor Odor Eliminator",
-    "url": "https://www.amazon.com/s?k=Simple%20Green%20Outdoor%20Odor%20Eliminator"
+    "url": "https://www.amazon.com/s?k=Simple%20Green%20Outdoor%20Odor%20Eliminator",
+    "asin": "B01G2TAV0Q"
   },
   "odoban-outdoor": {
     "name": "OdoBan Outdoor & Yard Odor Eliminator",
-    "url": "https://www.amazon.com/s?k=OdoBan%20Outdoor%20Yard%20Odor%20Eliminator"
+    "url": "https://www.amazon.com/s?k=OdoBan%20Outdoor%20Yard%20Odor%20Eliminator",
+    "asin": "B09ZJ1DJBM"
   },
   "naturvet-yard-odor": {
     "name": "NaturVet Yard Odor Eliminator Concentrate",
-    "url": "https://www.amazon.com/s?k=NaturVet%20Yard%20Odor%20Eliminator"
+    "url": "https://www.amazon.com/s?k=NaturVet%20Yard%20Odor%20Eliminator",
+    "asin": "B0714K3YX6"
   },
   "natures-pure-edge-yard": {
     "name": "Nature's Pure Edge Yard Odor Eliminator",
-    "url": "https://www.amazon.com/s?k=Nature%27s%20Pure%20Edge%20Yard%20Odor%20Eliminator"
+    "url": "https://www.amazon.com/s?k=Nature%27s%20Pure%20Edge%20Yard%20Odor%20Eliminator",
+    "asin": "B079PT7PCP"
   }
 }
