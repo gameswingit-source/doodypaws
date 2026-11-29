@@ -192,6 +192,29 @@ def disclosure_line():
     return "Some links on Doody Paws may earn us a commission, at no extra cost to you."
 
 
+
+def faq_ld(body):
+    """FAQPage JSON-LD from a guide's FAQ section (h3 questions, following paragraphs as answers)."""
+    m = re.search(r'<h2[^>]*>\s*(?:FAQ|Frequently asked questions)\s*</h2>(.*?)(?=<h2|\Z)', body, re.S | re.I)
+    if not m:
+        return None
+    items = []
+    for q, rest in re.findall(r'<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|\Z)', m.group(1), re.S):
+        blocks = []
+        for b in re.findall(r'<(?:p|ul|ol)\b.*?</(?:p|ul|ol)>|<div\b', rest, re.S):
+            if b.startswith('<div') or b.startswith('<p><strong>'):
+                break
+            blocks.append(b)
+        text = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+        ans = " ".join(text(b) for b in blocks)
+        ans = re.sub(r' ([.,;:!?)])', r'', ans)
+        if text(q) and ans:
+            items.append({"@type": "Question", "name": text(q),
+                          "acceptedAnswer": {"@type": "Answer", "text": ans}})
+    if len(items) < 2:
+        return None
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+
 def page(path, title, description, main, *, og_type="website", jsonld=None, noindex=False, body_class=""):
     url = BASE_URL + path
     full_title = f"{title} | {SITE}" if title != SITE else f"{SITE}: {CFG['tagline']}"
@@ -409,6 +432,9 @@ def build_guide(g, guides, links):
               {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
               {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE_URL + "/guides/"},
               {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE_URL + path}]}]
+    faq = faq_ld(body)
+    if faq:
+        ld.append(faq)
     write(path, page(path, g["title"], g["description"], main, og_type="article", jsonld=ld))
 
 
