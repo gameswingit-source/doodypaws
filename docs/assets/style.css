@@ -272,3 +272,47 @@ table.picks td:last-child { text-align: right; width: 1%; }
 
 /* small screens */
 @media (max-width: 640px) { .brand-slogan { display: none; } .hero-inner { padding: 48px 0 56px; } .promise, .feature { border-radius: 22px; } }
+
+/* ---- polish pass 2 ---- */
+/* footer: bigger lockup, two-column layout, links as a tidy grid */
+.brand-small { font-size: 1.4rem; }
+.brand-small .paw { width: 40px; height: 40px; }
+.footer-inner > div:first-child { max-width: 380px; }
+.footer-links { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 40px; font-weight: 500; }
+.footer-links a { color: #dfe6e1; transition: color .2s; }
+.footer-links a:hover { color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { .footer-links { grid-template-columns: 1fr 1fr; gap: 10px 24px; } }
+
+/* product picks: clearer titles, softer image well */
+.pick { border-radius: 22px; padding: 24px 26px; }
+.pick h3 { font-size: 1.32rem; line-height: 1.25; margin-bottom: .6em; }
+.pick-img { border-radius: 16px; }
+.pick ul { margin-bottom: 1.1em; }
+
+/* chart figure: room for both buttons on one line */
+.chart-figure { max-width: 560px; }
+.chart-figure img { border-radius: 18px; box-shadow: var(--shadow-lg); }
+.chart-figure figcaption { gap: 10px; }
+
+/* sources: quieter, smaller list */
+#sources { font-size: 1.25rem; margin-top: 2.4em; padding-top: 1.4em; border-top: 1px solid var(--line); }
+#sources + ul { font-size: .9rem; color: var(--muted); padding-left: 1.1em; }
+#sources + ul li { margin: .35em 0; }
+#sources + ul a { color: var(--muted); text-decoration-color: rgba(91, 107, 98, .4); }
+#sources + ul a:hover { color: var(--brand); }
+
+/* guide index category heads */
+.cat-head .icon { width: 44px; height: 44px; padding: 9px; border-radius: 14px; margin-bottom: 0; }
+.cat-head { align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+
+/* tables and callouts */
+.table-wrap { border-radius: 16px; box-shadow: var(--shadow); }
+.prose th { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.callout { border-radius: 16px; padding: 16px 20px; }
+.prose h3 { color: var(--ink); }
+
+/* page heads on index-style pages */
+.page-head { padding: 64px 0 12px; }
+/* FAQ: light dividers between questions */
+:is(#faq, #frequently-asked-questions) ~ h3 { padding-top: 1.1em; margin-top: 1.1em; border-top: 1px solid var(--line); }
+:is(#faq, #frequently-asked-questions) + h3 { border-top: 0; padding-top: 0; }

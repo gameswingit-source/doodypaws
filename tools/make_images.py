@@ -1,39 +1,50 @@
-"""Generate static/og.png (social share image) and static/logo-512.png. Run once; needs Pillow."""
+"""Generate static/og.png (default social share image) and static/logo-512.png. Needs Pillow."""
+import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from brand import ACCENT, CREAM, GREEN, GREEN_SOFT, INK, MUTED, font, paw  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-GREEN, CREAM, ACCENT, INK = (46, 107, 79), (255, 252, 247), (242, 181, 68), (31, 42, 36)
-FONTS = Path("C:/Windows/Fonts")
+S = 2
 
 
-def paw(draw, x, y, s, fill):
-    """Draw the paw mark (64-unit design) at x,y scaled by s."""
-    for cx, cy, rx, ry in [(18, 22, 6, 8), (30, 14, 6, 8), (44, 16, 6, 8), (53, 29, 5.5, 7.5)]:
-        draw.ellipse([x + (cx - rx) * s, y + (cy - ry) * s, x + (cx + rx) * s, y + (cy + ry) * s], fill=fill)
-    draw.ellipse([x + 16 * s, y + 30 * s, x + 50 * s, y + 56 * s], fill=fill)
+def soft_shadow(im, art, xy, alpha=50, blur=18):
+    pad = blur * 4
+    a = Image.new("L", (art.width + 2 * pad, art.height + 2 * pad), 0)
+    a.paste(art.split()[-1].point(lambda v: v * alpha // 255), (pad, pad))
+    sh = Image.new("RGBA", a.size, (20, 40, 30, 0))
+    sh.putalpha(a.filter(ImageFilter.GaussianBlur(blur)))
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    layer.paste(sh, (xy[0] - pad, xy[1] - pad))
+    im.alpha_composite(layer)
 
 
-def font(name, size):
-    try:
-        return ImageFont.truetype(str(FONTS / name), size)
-    except OSError:
-        return ImageFont.load_default()
-
-
-og = Image.new("RGB", (1200, 630), CREAM)
+# default share image
+W, H = 1200 * S, 630 * S
+og = Image.new("RGBA", (W, H), CREAM + (255,))
 d = ImageDraw.Draw(og)
-d.rectangle([0, 560, 1200, 630], fill=GREEN)
-paw(d, 820, 120, 5.2, GREEN)
-d.text((80, 150), "Doody Paws", font=font("seguibl.ttf", 96), fill=INK)
-d.text((84, 280), "The no-nonsense guide", font=font("segoeuib.ttf", 52), fill=GREEN)
-d.text((84, 344), "to dog poop.", font=font("segoeuib.ttf", 52), fill=GREEN)
-d.text((84, 440), "Health signs  ·  Yard cleanup  ·  Gear  ·  Services", font=font("segoeui.ttf", 32), fill=(91, 107, 98))
-d.text((80, 578), "doodypaws.com", font=font("segoeuib.ttf", 32), fill=CREAM)
-og.save(ROOT / "static" / "og.png", optimize=True)
+glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(glow).ellipse([700 * S, -200 * S, 1400 * S, 520 * S], fill=ACCENT + (60,))
+og.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90 * S)))
+big = paw(380 * S, color=GREEN, rotate=-12)
+soft_shadow(og, big, (790 * S, 110 * S), blur=18 * S)
+og.alpha_composite(big, (780 * S, 85 * S))
+d.text((80 * S, 150 * S), "Doody Paws", font=font("Fredoka", 700, 104 * S), fill=GREEN)
+d.text((84 * S, 290 * S), "The scoop on poop.", font=font("Bricolage", 800, 58 * S), fill=INK)
+d.text((84 * S, 380 * S), "Straight answers on dog health, yard cleanup,", font=font("Inter", 500, 30 * S), fill=MUTED)
+d.text((84 * S, 424 * S), "potty training, gear and services.", font=font("Inter", 500, 30 * S), fill=MUTED)
+d.rectangle([0, 556 * S, W, H], fill=GREEN)
+og.alpha_composite(paw(44 * S, color=ACCENT), (70 * S, 571 * S))
+d.text((124 * S, 594 * S), "doodypaws.com", font=font("Fredoka", 600, 32 * S), fill=CREAM, anchor="lm")
+og.convert("RGB").resize((1200, 630), Image.LANCZOS).save(ROOT / "static" / "og.png", optimize=True)
 
-logo = Image.new("RGB", (512, 512), GREEN)
-d = ImageDraw.Draw(logo)
-paw(d, 64, 56, 6.0, CREAM)
-logo.save(ROOT / "static" / "logo-512.png", optimize=True)
+# square logo for structured data: green paw on a cream tile
+L = 512 * S
+logo = Image.new("RGBA", (L, L), CREAM + (255,))
+mark = paw(440 * S, color=GREEN)
+logo.alpha_composite(mark, (36 * S, 36 * S))
+logo.convert("RGB").resize((512, 512), Image.LANCZOS).save(ROOT / "static" / "logo-512.png", optimize=True)
 print("ok")
