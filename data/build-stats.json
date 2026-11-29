@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T22:02:34",
+  "built": "2026-11-28T22:25:52",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -17,7 +17,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2080,
+      "words": 2093,
       "affiliate_links": 8
     },
     {
@@ -102,6 +102,15 @@
       "affiliate_links": 0
     },
     {
+      "slug": "helping-older-dog-go-potty",
+      "title": "Helping an Older Dog Go Potty: Accidents, Mobility and Gear",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2593,
+      "affiliate_links": 14
+    },
+    {
       "slug": "dog-poop-color-chart",
       "title": "Dog Poop Color Chart: What Your Dog's Poop Is Telling You",
       "category": "Health",
@@ -109,6 +118,15 @@
       "updated": "2026-11-29",
       "words": 1751,
       "affiliate_links": 0
+    },
+    {
+      "slug": "dog-incontinence",
+      "title": "Dog Incontinence: Causes, Treatment and How to Cope at Home",
+      "category": "Health",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2031,
+      "affiliate_links": 11
     },
     {
       "slug": "dog-diarrhea",
@@ -170,7 +188,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2257,
+      "words": 2271,
       "affiliate_links": 10
     },
     {
@@ -179,7 +197,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2280,
+      "words": 2293,
       "affiliate_links": 10
     },
     {
@@ -199,6 +217,15 @@
       "updated": "2026-11-29",
       "words": 1943,
       "affiliate_links": 12
+    },
+    {
+      "slug": "best-dog-diapers-and-belly-bands",
+      "title": "Best Dog Diapers and Belly Bands: Picks, Sizing and Safe Use",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1637,
+      "affiliate_links": 15
     }
   ],
   "cities": [
