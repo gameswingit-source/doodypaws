@@ -343,8 +343,34 @@ def quote_cta(g=None):
 </section>"""
 
 
+def ad_slot(name):
+    """A manual AdSense unit. Empty until config has adsense_client and adsense_slots[name]."""
+    client, slot = CFG.get("adsense_client"), (CFG.get("adsense_slots") or {}).get(name)
+    if not client or not slot:
+        return ""
+    return (f'<div class="ad ad-{name}"><span class="ad-label">Advertisement</span>'
+            f'<ins class="adsbygoogle" style="display:block" data-ad-client="{esc(client)}" data-ad-slot="{esc(slot)}" '
+            'data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
+
+
+def add_in_article_ads(body):
+    """Put one ad before the 3rd h2 and, on long guides, one before the 6th. Never before Sources."""
+    unit = ad_slot("in_article")
+    if not unit:
+        return body
+    parts = re.split(r'(?=<h2 id=")', body)
+    out = []
+    for i, part in enumerate(parts):
+        if i in (3, 6) and not part.startswith('<h2 id="sources"'):
+            out.append(unit)
+        out.append(part)
+    return "".join(out)
+
+
 def build_guide(g, guides, links):
     body, toc = prepare_body(g, links)
+    body = add_in_article_ads(body)
     s = CAT_SLUG[g["category"]]
     related = [x for x in guides if x["category"] == g["category"] and x["slug"] != g["slug"]]
     related += [x for x in guides if x["category"] != g["category"]]
@@ -362,10 +388,11 @@ def build_guide(g, guides, links):
   </header>
   <div class="article-grid">
     <div class="prose">{body}</div>
-    <aside class="side">{toc_html}</aside>
+    <aside class="side">{toc_html}{ad_slot("sidebar")}</aside>
   </div>
 </article>
 {quote_cta(g)}
+<div class="wrap">{ad_slot("after_article")}</div>
 <section class="wrap related"><h2>Keep reading</h2><div class="cards">{''.join(card(x) for x in related[:3])}</div></section>"""
     path = f"/guides/{g['slug']}/"
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"],

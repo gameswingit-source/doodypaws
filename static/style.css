@@ -189,3 +189,14 @@ p { margin: 0 0 1em; }
 .quote-cta { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--accent-soft); border-radius: var(--radius); padding: 22px 26px; margin-top: 2.5rem; margin-bottom: 2.5rem; }
 .quote-cta h2 { margin: 0 0 6px; }
 .quote-cta p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+/* Ad slots (only rendered once AdSense is approved and slot IDs are in config.json) */
+.ad { margin: 28px 0; min-height: 120px; text-align: center; }
+.ad-label { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #6b6b63); margin-bottom: 6px; }
+.side .ad { margin-top: 24px; min-height: 250px; }
+@media (max-width: 960px) { .side .ad { display: none; } }
+
+/* Quick-picks table on buying guides */
+.btn-sm { padding: 7px 14px; font-size: .88rem; white-space: nowrap; }
+table.picks td:last-child { text-align: right; width: 1%; }
+@media (max-width: 640px) { table.picks th:nth-child(2), table.picks td:nth-child(2) { font-size: .9rem; } }

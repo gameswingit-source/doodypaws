@@ -63,17 +63,29 @@ settings need the `gameswingit-source` GitHub account: `GH_TOKEN=$(gh auth token
 
 ## Guide backlog (search demand first)
 
-- Dog diarrhea: causes, home care and when to see the vet (Health)
-- Mucus in dog poop (Health)
-- Worms in dog poop: what they look like (Health)
-- Why does my dog eat poop? (Health)
-- How to get rid of dog poop smell in the yard (Yard)
-- Is dog poop bad for grass? Fixing lawn spots (Yard)
-- Dog poop laws: fines for not picking up, by city (Yard)
+Buying guides earn the most per visitor (Amazon picks), so keep about half the backlog in Gear. Each buying guide
+opens with a short "Our picks at a glance" table (pick, best for, why) whose buttons use `{{aff:key}}`, explains what
+to look for, and never claims hands-on testing: picks rest on sources, specs and what owners widely report.
+
+- Best enzyme cleaners for dog poop accidents (Gear)
 - Best dog waste stations for HOAs and apartments (Gear)
 - Best poop bag dispensers and holders (Gear)
-- Best enzyme cleaners for dog poop accidents (Gear)
 - Best indoor dog potty options (Gear)
+- How to get rid of dog poop smell in the yard (Yard), with outdoor odor eliminators
+- In-ground dog waste digesters: do they work? (Yard/Gear)
+- Best outdoor dog poop trash cans that hold the smell (Gear)
+- Best probiotics for dogs with loose stool, from vet sources (Health), with vet-brand picks only
+- Is dog poop bad for grass? Fixing lawn spots (Yard)
+- Best pooper scooper for gravel, rocks and mulch (Gear)
+- Dog poop laws: fines for not picking up, by city (Yard)
+- How to clean dog poop out of carpet (Yard), with spot-cleaner picks
 - How to start a pooper scooper business (Services)
 - Pooper scooper service vs. doing it yourself (Services)
 - Questions to ask a pooper scooper company (Services)
+
+## Ads
+
+`build.py` has three manual AdSense slots on guide pages (in the article before the 3rd and 6th h2, under the table of
+contents on desktop, and before "Keep reading"). They render only when `adsense_client` and the matching
+`adsense_slots` id are set in `config.json`; with just `adsense_client`, AdSense Auto ads can place ads instead.
+Never add ads to /quote/ or above the first paragraph.
