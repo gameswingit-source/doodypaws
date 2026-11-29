@@ -173,3 +173,19 @@ p { margin: 0 0 1em; }
   .nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
   .nav a { white-space: nowrap; }
 }
+
+/* quote request form */
+.quote-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin: 1.4em 0 2em; display: grid; gap: 14px; }
+.quote-form label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.quote-form .opt { font-weight: 400; color: var(--muted); }
+.quote-form input[type=text], .quote-form input[type=email], .quote-form input[type=tel], .quote-form select, .quote-form textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box; }
+.quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+.quote-form .field-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.quote-form label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.quote-form label.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--brand); }
+.quote-form .fine-print { font-size: .85rem; color: var(--muted); margin: 0; }
+.quote-form .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
+.quote-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.quote-cta { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--accent-soft); border-radius: var(--radius); padding: 22px 26px; margin-top: 2.5rem; margin-bottom: 2.5rem; }
+.quote-cta h2 { margin: 0 0 6px; }
+.quote-cta p { margin: 0; color: var(--muted); max-width: 60ch; }

@@ -1,0 +1,45 @@
+<!--meta {"title": "Find a pooper scooper near you", "description": "Tell us your ZIP code and what you need, and we'll pass your request to local pooper scooper services so they can send you a quote. Free, no obligation."} -->
+<p class="lede">Tired of scooping? Tell us where you are and what you need. We pass your request to pooper scooper services that cover your ZIP code, and they contact you directly with a quote. It's free and there's no obligation.</p>
+
+<form class="quote-form" action="https://formsubmit.co/{{contact_email}}" method="POST">
+  <input type="hidden" name="_subject" value="New quote request from doodypaws.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{{base_url}}/quote-thanks/">
+  <input type="hidden" name="_autoresponse" value="Thanks for your request on Doody Paws. We'll pass it to pooper scooper services that cover your ZIP code, and they'll contact you directly with a quote. If we can't find one near you, we'll email you to say so. Reply to this email if you have questions.">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="field-row">
+    <label>Your name<input type="text" name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email" maxlength="120"></label>
+  </div>
+  <div class="field-row">
+    <label>ZIP code<input type="text" name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title="5-digit ZIP code"></label>
+    <label>Phone <span class="opt">(optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+  </div>
+  <div class="field-row three">
+    <label>How many dogs?
+      <select name="dogs" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select>
+    </label>
+    <label>How often?
+      <select name="frequency" required><option value="">Choose</option><option>Weekly</option><option>Twice a week</option><option>Every other week</option><option>One-time cleanup</option><option>Not sure yet</option></select>
+    </label>
+    <label>Yard size
+      <select name="yard"><option>Not sure</option><option>Small (under 1/8 acre)</option><option>Medium (1/8 to 1/4 acre)</option><option>Large (over 1/4 acre)</option></select>
+    </label>
+  </div>
+  <label>Anything else? <span class="opt">(optional)</span><textarea name="notes" rows="3" maxlength="1000" placeholder="Gate code, timing, a dog who's shy with strangers…"></textarea></label>
+  <label class="check"><input type="checkbox" name="consent" value="Yes" required> Share my request with up to 3 local pooper scooper services so they can contact me with quotes.</label>
+  <p class="fine-print">Services may pay Doody Paws a small fee for each request, which keeps this free for you. We don't share your details with anyone else or add you to a mailing list. See our <a href="/privacy/">privacy policy</a>.</p>
+  <button type="submit" class="btn">Get my quotes</button>
+</form>
+
+<h2>What happens next</h2>
+<ol>
+<li>After you press the button you may be asked to tick a quick "I'm not a robot" box. Our form service uses it to block spam.</li>
+<li>You get an email confirming we received your request.</li>
+<li>We send your request to services that cover your ZIP code. They contact you directly, usually within a few business days.</li>
+<li>If we can't find a service near you, we email you to say so.</li>
+</ol>
+<p>Not sure what a fair price is? Read <a href="/guides/pooper-scooper-service-cost/">how much pooper scooper services cost</a> before you compare quotes.</p>
+
+<div class="callout"><p><strong>Run a pooper scooper business?</strong> We send local quote requests to services in the area. Email {{contact}} with your company name and the ZIP codes you cover.</p></div>

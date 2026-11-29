@@ -234,7 +234,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
       <p class="muted">{esc(CFG['tagline'])}. Researched guides for dog owners who'd rather not step in it.</p>
     </div>
     <nav class="footer-links" aria-label="Site">
-      <a href="/guides/">All guides</a><a href="/about/">About</a>
+      <a href="/guides/">All guides</a>{'<a href="/quote/">Find a scooper</a>' if CFG.get("contact_email") else ''}<a href="/about/">About</a>
       <a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a>
     </nav>
   </div>
@@ -306,6 +306,7 @@ def build_home(guides):
   <div class="section-head"><h2>Latest guides</h2><a href="/guides/">See all</a></div>
   <div class="cards">{cards}</div>
 </section>
+{quote_cta()}
 <section class="wrap promise">
   <h2>How we write these guides</h2>
   <p>Every guide is researched from veterinary, public-health and environmental sources, which we list at the bottom of the page. We never claim to have tested a product we haven't, and we'll always tell you when it's time to call a vet instead of reading a website.</p>
@@ -332,6 +333,16 @@ def build_guides_index(guides):
                            "disposal, bags, scoopers and pooper scooper services.", main))
 
 
+def quote_cta(g=None):
+    if not CFG.get("contact_email") or (g and g["category"] not in ("Yard", "Services")):
+        return ""
+    return """<section class="wrap quote-cta">
+  <div><h2>Rather not scoop it yourself?</h2>
+  <p>Tell us your ZIP code and we'll pass your request to local pooper scooper services for a free, no-obligation quote.</p></div>
+  <a class="btn" href="/quote/">Find a scooper near me</a>
+</section>"""
+
+
 def build_guide(g, guides, links):
     body, toc = prepare_body(g, links)
     s = CAT_SLUG[g["category"]]
@@ -354,6 +365,7 @@ def build_guide(g, guides, links):
     <aside class="side">{toc_html}</aside>
   </div>
 </article>
+{quote_cta(g)}
 <section class="wrap related"><h2>Keep reading</h2><div class="cards">{''.join(card(x) for x in related[:3])}</div></section>"""
     path = f"/guides/{g['slug']}/"
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
@@ -373,20 +385,28 @@ def build_pages():
         "{{contact}}": (f'<a href="mailto:{esc(CFG["contact_email"])}">{esc(CFG["contact_email"])}</a>'
                         if CFG.get("contact_email") else "our contact address (coming soon)"),
         "{{today}}": fmt_date(datetime.date.today().isoformat()),
+        "{{contact_email}}": esc(CFG.get("contact_email", "")),
+        "{{base_url}}": BASE_URL,
     }
     for f in sorted((ROOT / "content" / "pages").glob("*.html")):
         p = read_meta_file(f)
         body = p["body"]
         for k, v in subs.items():
             body = body.replace(k, v)
+        if p["slug"] == "quote" and not CFG.get("contact_email"):
+            continue
+        if p.get("ga_event") and CFG.get("ga4_id"):
+            body += f"<script>if(window.gtag)gtag('event','{esc(p['ga_event'])}',{{form:'quote'}});</script>"
         main = f'<article class="wrap article narrow"><h1>{esc(p["title"])}</h1><div class="prose">{body}</div></article>'
-        write(f"/{p['slug']}/", page(f"/{p['slug']}/", p["title"], p["description"], main))
+        write(f"/{p['slug']}/", page(f"/{p['slug']}/", p["title"], p["description"], main,
+                                     noindex=bool(p.get("noindex"))))
 
 
 def build_extras(guides):
     today = datetime.date.today().isoformat()
     urls = [("/", today), ("/guides/", today)] + [(f"/guides/{g['slug']}/", g["updated"]) for g in guides]
-    urls += [(f"/{f.stem}/", today) for f in sorted((ROOT / "content" / "pages").glob("*.html"))]
+    urls += [(f"/{f.stem}/", today) for f in sorted((ROOT / "content" / "pages").glob("*.html"))
+             if not read_meta_file(f).get("noindex")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
     sm.append("</urlset>")
