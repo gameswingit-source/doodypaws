@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T21:30:47",
+  "built": "2026-11-28T21:43:12",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -30,12 +30,30 @@
       "affiliate_links": 0
     },
     {
+      "slug": "is-dog-poop-bad-for-grass",
+      "title": "Is Dog Poop Bad for Grass? (And How to Fix the Dead Spots)",
+      "category": "Yard",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2093,
+      "affiliate_links": 4
+    },
+    {
+      "slug": "how-to-get-rid-of-dog-poop-smell-in-yard",
+      "title": "How to Get Rid of Dog Poop Smell in Your Yard",
+      "category": "Yard",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1655,
+      "affiliate_links": 8
+    },
+    {
       "slug": "how-to-dispose-of-dog-poop",
       "title": "How to Dispose of Dog Poop: Trash, Toilet, Compost or Digester?",
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1588,
+      "words": 1616,
       "affiliate_links": 1
     },
     {
@@ -44,7 +62,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1551,
+      "words": 1582,
       "affiliate_links": 0
     },
     {
@@ -75,6 +93,15 @@
       "affiliate_links": 1
     },
     {
+      "slug": "do-dog-waste-digesters-work",
+      "title": "Do In-Ground Dog Waste Digesters Work? (Doggie Dooley and Alternatives)",
+      "category": "Yard",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1783,
+      "affiliate_links": 6
+    },
+    {
       "slug": "best-pooper-scooper-tools",
       "title": "Best Pooper Scooper Tools for Grass, Gravel and Snow",
       "category": "Gear",
@@ -93,6 +120,15 @@
       "affiliate_links": 10
     },
     {
+      "slug": "best-outdoor-dog-poop-trash-cans",
+      "title": "Best Outdoor Dog Poop Trash Cans (That Keep the Smell In)",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 1734,
+      "affiliate_links": 10
+    },
+    {
       "slug": "best-indoor-dog-potty",
       "title": "Best Indoor Dog Potty Options: Pads, Grass Patches and Litter Boxes",
       "category": "Gear",
@@ -107,7 +143,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2225,
+      "words": 2246,
       "affiliate_links": 10
     },
     {
@@ -116,7 +152,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2235,
+      "words": 2251,
       "affiliate_links": 10
     },
     {
