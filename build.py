@@ -242,7 +242,8 @@ def prepare_body(g, links):
         return f'<h2 id="{i}">{text}</h2>'
 
     body = H2_RE.sub(h2, body)
-    body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    # Wrap every table (with or without attributes) so the open and close always pair up.
+    body = re.sub(r"<table\b", '<div class="table-wrap"><table', body).replace("</table>", "</table></div>")
     return body, toc
 
 
