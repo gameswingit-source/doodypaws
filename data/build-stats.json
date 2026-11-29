@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-28T20:55:47",
+  "built": "2026-11-28T21:11:47",
   "base_url": "https://doodypaws.com",
   "guides": [
     {
@@ -26,7 +26,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1935,
+      "words": 1950,
       "affiliate_links": 0
     },
     {
@@ -35,7 +35,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1574,
+      "words": 1588,
       "affiliate_links": 1
     },
     {
@@ -71,7 +71,7 @@
       "category": "Health",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2032,
+      "words": 2047,
       "affiliate_links": 1
     },
     {
@@ -84,12 +84,48 @@
       "affiliate_links": 12
     },
     {
+      "slug": "best-poop-bag-dispensers",
+      "title": "Best Poop Bag Dispensers and Holders for Every Kind of Walk",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2051,
+      "affiliate_links": 10
+    },
+    {
+      "slug": "best-indoor-dog-potty",
+      "title": "Best Indoor Dog Potty Options: Pads, Grass Patches and Litter Boxes",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2224,
+      "affiliate_links": 10
+    },
+    {
+      "slug": "best-enzyme-cleaners-for-dog-poop",
+      "title": "Best Enzyme Cleaners for Dog Poop Accidents (and How to Use Them)",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2225,
+      "affiliate_links": 10
+    },
+    {
+      "slug": "best-dog-waste-stations",
+      "title": "Best Dog Waste Stations for HOAs and Apartments: A Buyer's Guide",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-11-29",
+      "words": 2235,
+      "affiliate_links": 10
+    },
+    {
       "slug": "best-dog-poop-bags",
       "title": "Best Dog Poop Bags: Compostable vs. Biodegradable vs. Plastic",
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1931,
+      "words": 1943,
       "affiliate_links": 12
     }
   ]

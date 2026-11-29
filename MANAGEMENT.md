@@ -67,10 +67,6 @@ Buying guides earn the most per visitor (Amazon picks), so keep about half the b
 opens with a short "Our picks at a glance" table (pick, best for, why) whose buttons use `{{aff:key}}`, explains what
 to look for, and never claims hands-on testing: picks rest on sources, specs and what owners widely report.
 
-- Best enzyme cleaners for dog poop accidents (Gear)
-- Best dog waste stations for HOAs and apartments (Gear)
-- Best poop bag dispensers and holders (Gear)
-- Best indoor dog potty options (Gear)
 - How to get rid of dog poop smell in the yard (Yard), with outdoor odor eliminators
 - In-ground dog waste digesters: do they work? (Yard/Gear)
 - Best outdoor dog poop trash cans that hold the smell (Gear)
@@ -89,3 +85,5 @@ to look for, and never claims hands-on testing: picks rest on sources, specs and
 contents on desktop, and before "Keep reading"). They render only when `adsense_client` and the matching
 `adsense_slots` id are set in `config.json`; with just `adsense_client`, AdSense Auto ads can place ads instead.
 Never add ads to /quote/ or above the first paragraph.
+
+Only put an Amazon button on a product you have reason to think Amazon sells. Products sold direct (DoggieLawn, Dicky Bag) get a plain, untagged link to the maker.
