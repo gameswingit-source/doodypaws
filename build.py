@@ -279,6 +279,8 @@ PAW = ('<svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><g fill="current
        '<ellipse cx="44" cy="16" rx="6" ry="8"/><ellipse cx="53" cy="29" rx="5.5" ry="7.5" transform="rotate(20 53 29)"/>'
        '<path d="M33 30c-9 0-17 9-17 17 0 6 5 9 10 8 3-.6 5-2 7-2s4 1.4 7 2c5 1 10-2 10-8 0-8-8-17-17-17z"/></g></svg>')
 
+LOGO = '<svg class="paw logo" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(-9.04 -3.62) scale(1.14)"><g fill="currentColor"><ellipse cx="18" cy="22" rx="6" ry="8"/><ellipse cx="30" cy="14" rx="6" ry="8"/><ellipse cx="44" cy="16" rx="6" ry="8"/><ellipse cx="53" cy="29" rx="5.5" ry="7.5" transform="rotate(20 53 29)"/><path d="M33 28.5c-10.5 0-19 9.5-19 18.5 0 6.5 5.5 10 11 9 3.2-.6 5.6-2.2 8-2.2s4.8 1.6 8 2.2c5.5 1 11-2.5 11-9 0-9-8.5-18.5-19-18.5z"/></g><g fill="#fff" stroke="#fff" opacity=".9"><ellipse cx="15.6" cy="18.6" rx="1.7" ry="2.8" transform="rotate(-18 15.6 18.6)"/><ellipse cx="27.6" cy="10.6" rx="1.7" ry="2.8" transform="rotate(-14 27.6 10.6)"/><ellipse cx="41.6" cy="12.6" rx="1.7" ry="2.8" transform="rotate(-10 41.6 12.6)"/><ellipse cx="50.6" cy="25.4" rx="1.5" ry="2.5" transform="rotate(10 50.6 25.4)"/><path d="M20.2 41.5c1.6-4.4 5.6-8.6 10.4-9.6" fill="none" stroke-width="2" stroke-linecap="round"/></g><g fill="#fff"></g></g></svg>'
+
 with open(ROOT / "static" / "style.css", "rb") as fh:
     CSS_VER = hashlib.md5(fh.read()).hexdigest()[:8]
 
@@ -364,6 +366,8 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <meta name="theme-color" content="#2e6b4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
 {head_extras()}
 {ld}
@@ -372,7 +376,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">{PAW}<span>Doody Paws</span></a>
+    <a class="brand" href="/" aria-label="Doody Paws home">{LOGO}<span class="brand-text"><span class="brand-name">Doody Paws</span><span class="brand-slogan">{esc(CFG.get("slogan", ""))}</span></span></a>
     <nav class="nav" aria-label="Topics">{nav}<a class="nav-all" href="/guides/">All guides</a></nav>
   </div>
 </header>
@@ -382,7 +386,8 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="brand brand-small" href="/">{PAW}<span>Doody Paws</span></a>
+      <a class="brand brand-small" href="/">{LOGO}<span>Doody Paws</span></a>
+      <p class="footer-slogan">{esc(CFG.get("slogan", ""))}</p>
       <p class="muted">{esc(CFG['tagline'])}. Researched guides for dog owners who'd rather not step in it.</p>
     </div>
     <nav class="footer-links" aria-label="Site">
@@ -478,7 +483,7 @@ def build_home(guides):
       <div class="actions"><a class="btn" href="/guides/dog-poop-color-chart/">Check the poop color chart</a>
       <a class="btn btn-ghost" href="/guides/">Browse all guides</a></div>
     </div>
-    <div class="hero-art" aria-hidden="true">{PAW}</div>
+    <div class="hero-art" aria-hidden="true">{LOGO}</div>
   </div>
 </section>
 <section class="wrap tiles">{tiles}</section>
