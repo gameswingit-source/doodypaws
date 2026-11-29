@@ -229,6 +229,14 @@ def prepare_body(g, links):
                 'at no extra cost to you.</p></div>' + "\n") + body
     body = AFF_RE.sub(aff, body)
     body = SHORT_RE.sub(r'<p class="short-answer"><strong>\1</strong>', body, count=1)
+    # any hand-written Amazon link (e.g. in Sources) also gets the tag and rel=sponsored
+    def tag_any(m):
+        a = m.group(0)
+        if 'tag=' in a:
+            return a
+        a = re.sub(r'href="([^"]+)"', lambda h: 'href="' + esc(tag_url(h.group(1))) + '"', a, count=1)
+        return re.sub(r'rel="noopener"', 'rel="sponsored nofollow noopener"', a, count=1)
+    body = re.sub(r'<a [^>]*href="https://(?:www\.)?amazon\.com/[^>]*>', tag_any, body)
     for tag in set(t.lower() for t in TAG_RE.findall(body)):
         if tag not in ALLOWED_TAGS:
             WARNINGS.append(f"{g['slug']}: unexpected <{tag}> tag")
