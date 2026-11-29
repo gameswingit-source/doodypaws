@@ -20,6 +20,10 @@ import sys
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from make_product_art import MAIN_LABEL as ART_LABEL  # noqa: E402
+from product_art_rules import art_for  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
@@ -169,7 +173,12 @@ def link_url(v):
 def product_img(v, cls):
     # "image" must come from Amazon's Creators API (or another licensed source), never a copied file.
     if not v.get("image"):
-        return ""
+        # Until then, a generic drawing of the product type (never a brand's packaging).
+        art = art_for(v.get("name", "")) if v else None
+        if not art:
+            return ""
+        return (f'<img class="{cls} art" src="/assets/img/products/{art}.svg" '
+                f'alt="Illustration: {esc(ART_LABEL[art])}" loading="lazy" width="160" height="160">')
     return (f'<img class="{cls}" src="{esc(v["image"])}" alt="{esc(v["name"])}" '
             f'loading="lazy" width="160" height="160">')
 
