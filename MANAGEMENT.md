@@ -18,10 +18,9 @@ the current ones by listing `datasets` on the board and reading each file's asse
 Google: Search Console (domain verified by a DNS TXT record, sitemap submitted) and GA4 property with web stream
 "doodypaws.com", Measurement ID `G-52GNV7THRK` (in `config.json`), both under the owner's Google account in Chrome.
 
-Email: GoDaddy has no free forwarding. If the owner answers `email-route` with "I made a free ImprovMX account",
-add in GoDaddy DNS: MX `@` mx1.improvmx.com (priority 10), MX `@` mx2.improvmx.com (20), TXT `@`
-`v=spf1 include:spf.improvmx.com ~all`; the owner sets the alias hello@ in ImprovMX. Then set `contact_email` to
-hello@doodypaws.com, rebuild and push. Never buy GoDaddy email without their answer.
+Email: hello@doodypaws.com and a catch-all forward to the owner's Gmail through ImprovMX's free plan (owner's
+account). GoDaddy DNS has MX mx1/mx2.improvmx.com (10/20) and TXT `v=spf1 include:spf.improvmx.com ~all`. Never
+buy GoDaddy email.
 
 The site is live at https://doodypaws.com (GoDaddy DNS → GitHub Pages, HTTPS enforced). Pushes and Pages
 settings need the `gameswingit-source` GitHub account: `GH_TOKEN=$(gh auth token -u gameswingit-source)`.
