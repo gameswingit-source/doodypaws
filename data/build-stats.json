@@ -1,7 +1,16 @@
 {
-  "built": "2026-11-29T15:55:01",
+  "built": "2026-11-30T10:21:06",
   "base_url": "https://doodypaws.com",
   "guides": [
+    {
+      "slug": "dog-poop-laws",
+      "title": "Dog Poop Laws: Fines for Not Picking Up in U.S. Cities",
+      "category": "Yard",
+      "date": "2026-11-30",
+      "updated": "2026-11-30",
+      "words": 1582,
+      "affiliate_links": 4
+    },
     {
       "slug": "worms-in-dog-poop",
       "title": "Worms in Dog Poop: What They Look Like and What to Do",
@@ -116,7 +125,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1616,
+      "words": 1636,
       "affiliate_links": 1
     },
     {
@@ -125,7 +134,7 @@
       "category": "Yard",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 1757,
+      "words": 1785,
       "affiliate_links": 5
     },
     {
@@ -466,102 +475,102 @@
     {
       "slug": "atlanta",
       "city": "Atlanta",
-      "words": 1064
+      "words": 1083
     },
     {
       "slug": "austin",
       "city": "Austin",
-      "words": 1080
+      "words": 1105
     },
     {
       "slug": "boston",
       "city": "Boston",
-      "words": 1031
+      "words": 1050
     },
     {
       "slug": "charlotte",
       "city": "Charlotte",
-      "words": 1048
+      "words": 1067
     },
     {
       "slug": "chicago",
       "city": "Chicago",
-      "words": 876
+      "words": 895
     },
     {
       "slug": "dallas-fort-worth",
       "city": "Dallas\u2013Fort Worth",
-      "words": 920
+      "words": 939
     },
     {
       "slug": "denver",
       "city": "Denver",
-      "words": 1103
+      "words": 1122
     },
     {
       "slug": "houston",
       "city": "Houston",
-      "words": 877
+      "words": 896
     },
     {
       "slug": "las-vegas",
       "city": "Las Vegas",
-      "words": 1127
+      "words": 1146
     },
     {
       "slug": "los-angeles",
       "city": "Los Angeles",
-      "words": 920
+      "words": 939
     },
     {
       "slug": "miami",
       "city": "Miami",
-      "words": 994
+      "words": 1013
     },
     {
       "slug": "minneapolis-st-paul",
       "city": "Minneapolis\u2013St. Paul",
-      "words": 1053
+      "words": 1072
     },
     {
       "slug": "new-york",
       "city": "New York City",
-      "words": 950
+      "words": 969
     },
     {
       "slug": "philadelphia",
       "city": "Philadelphia",
-      "words": 1126
+      "words": 1145
     },
     {
       "slug": "phoenix",
       "city": "Phoenix",
-      "words": 1130
+      "words": 1149
     },
     {
       "slug": "san-antonio",
       "city": "San Antonio",
-      "words": 1085
+      "words": 1104
     },
     {
       "slug": "san-diego",
       "city": "San Diego",
-      "words": 1046
+      "words": 1065
     },
     {
       "slug": "seattle",
       "city": "Seattle",
-      "words": 1036
+      "words": 1055
     },
     {
       "slug": "tampa",
       "city": "Tampa",
-      "words": 1056
+      "words": 1075
     },
     {
       "slug": "washington-dc",
       "city": "Washington",
-      "words": 1066
+      "words": 1085
     }
   ]
 }

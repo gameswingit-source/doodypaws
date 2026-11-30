@@ -67,17 +67,9 @@ Buying guides earn the most per visitor (Amazon picks), so keep about half the b
 opens with a short "Our picks at a glance" table (pick, best for, why) whose buttons use `{{aff:key}}`, explains what
 to look for, and never claims hands-on testing: picks rest on sources, specs and what owners widely report.
 
-- How to get rid of dog poop smell in the yard (Yard), with outdoor odor eliminators
-- In-ground dog waste digesters: do they work? (Yard/Gear)
-- Best outdoor dog poop trash cans that hold the smell (Gear)
-- Best probiotics for dogs with loose stool, from vet sources (Health), with vet-brand picks only
-- Is dog poop bad for grass? Fixing lawn spots (Yard)
-- Best pooper scooper for gravel, rocks and mulch (Gear)
-- Dog poop laws: fines for not picking up, by city (Yard)
-- How to clean dog poop out of carpet (Yard), with spot-cleaner picks
-- How to start a pooper scooper business (Services)
-- Pooper scooper service vs. doing it yourself (Services)
-- Questions to ask a pooper scooper company (Services)
+- How to clean dog poop out of carpet (Yard), with spot-cleaner picks: link to the carpet cleaner guide, don't repeat it
+
+Skipped: "best pooper scooper for gravel, rocks and mulch" is already answered in best-pooper-scooper-tools and a second page would compete with it. Weekly topics from Dec 7 are in plans/week-2.md and the board's growth steps.
 
 ## Ads
 
