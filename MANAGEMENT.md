@@ -67,7 +67,7 @@ Buying guides earn the most per visitor (Amazon picks), so keep about half the b
 opens with a short "Our picks at a glance" table (pick, best for, why) whose buttons use `{{aff:key}}`, explains what
 to look for, and never claims hands-on testing: picks rest on sources, specs and what owners widely report.
 
-- How to clean dog poop out of carpet (Yard), with spot-cleaner picks: link to the carpet cleaner guide, don't repeat it
+- (empty: the carpet poop guide went live Dec 7. New topics come from the board's growth steps and from Search Console queries.)
 
 Skipped: "best pooper scooper for gravel, rocks and mulch" is already answered in best-pooper-scooper-tools and a second page would compete with it. Weekly topics from Dec 7 are in plans/week-2.md and the board's growth steps.
 

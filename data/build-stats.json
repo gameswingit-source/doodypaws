@@ -1,7 +1,16 @@
 {
-  "built": "2026-11-30T10:21:06",
+  "built": "2026-12-07T10:04:27",
   "base_url": "https://doodypaws.com",
   "guides": [
+    {
+      "slug": "how-to-clean-dog-poop-out-of-carpet",
+      "title": "How to Clean Dog Poop Out of Carpet (Solid, Diarrhea and Old Stains)",
+      "category": "Yard",
+      "date": "2026-12-07",
+      "updated": "2026-12-07",
+      "words": 1840,
+      "affiliate_links": 8
+    },
     {
       "slug": "dog-poop-laws",
       "title": "Dog Poop Laws: Fines for Not Picking Up in U.S. Cities",
@@ -26,7 +35,7 @@
       "category": "Puppies",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2168,
+      "words": 2181,
       "affiliate_links": 8
     },
     {
@@ -305,7 +314,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 3266,
+      "words": 3286,
       "affiliate_links": 16
     },
     {
@@ -386,7 +395,7 @@
       "category": "Gear",
       "date": "2026-11-29",
       "updated": "2026-11-29",
-      "words": 2319,
+      "words": 2344,
       "affiliate_links": 10
     },
     {
@@ -399,15 +408,6 @@
       "affiliate_links": 10
     },
     {
-      "slug": "best-dog-waste-stations",
-      "title": "Best Dog Waste Stations for HOAs and Apartments: A Buyer's Guide",
-      "category": "Gear",
-      "date": "2026-11-29",
-      "updated": "2026-11-29",
-      "words": 2251,
-      "affiliate_links": 10
-    },
-    {
       "slug": "best-dog-spot-lawn-repair",
       "title": "Best Dog Spot Lawn Repair: Patch Kits, Seed, Sod and What Doesn't Work",
       "category": "Yard",
@@ -415,6 +415,15 @@
       "updated": "2026-11-29",
       "words": 2083,
       "affiliate_links": 8
+    },
+    {
+      "slug": "best-dog-waste-stations",
+      "title": "Best Dog Poop Stations (Dog Waste Stations) for HOAs and Apartments",
+      "category": "Gear",
+      "date": "2026-11-29",
+      "updated": "2026-12-07",
+      "words": 2251,
+      "affiliate_links": 10
     },
     {
       "slug": "best-dog-poop-bags",
