@@ -47,7 +47,7 @@ CATEGORIES = [
     ("Services", "services", "Pooper scooper services: what they cost and how to pick one."),
 ]
 CAT_SLUG = {name: slug for name, slug, _ in CATEGORIES}
-SHORT_RE = re.compile(r"<p><strong>((?:The )?[Ss]hort answer:?)</strong>")
+SHORT_RE = re.compile(r"<p><strong>(?:The )?[Ss]hort answer:?</strong>:?\s*((?:<[^>]+>)*[\"'“]?)(\w)")
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "table", "thead",
                 "tbody", "tr", "th", "td", "blockquote", "br", "div", "span", "code",
                 "figure", "figcaption", "img", "s"}
@@ -229,7 +229,12 @@ def prepare_body(g, links):
         body = ('<div class="callout"><p>Doody Paws may earn a commission if you buy through links on this page, '
                 'at no extra cost to you.</p></div>' + "\n") + body
     body = AFF_RE.sub(aff, body)
-    body = SHORT_RE.sub(r'<p class="short-answer"><strong>\1</strong>', body, count=1)
+    body = SHORT_RE.sub(lambda m: f'<p class="short-answer"><strong>The short answer</strong> {m.group(1)}{m.group(2).upper()}',
+                        body, count=1)
+    if 'class="short-answer"' not in body and "city" not in g:  # guides that open with the answer but don't label it
+        body = re.sub(r'<p>(?!Doody Paws may earn)', '<p class="short-answer"><strong>The short answer</strong> ', body, count=1)
+    # the commission note is a quiet line, not a highlighted box
+    body = re.sub(r'<div class="callout">(\s*<p>(?:(?!</div>).){0,400}?commission(?:(?!</div>).)*</div>)', r'<div class="disclosure">\1', body, count=1, flags=re.S)
     # any hand-written Amazon link (e.g. in Sources) also gets the tag and rel=sponsored
     def tag_any(m):
         a = m.group(0)
@@ -260,18 +265,15 @@ def prepare_body(g, links):
 
 
 # ---------------------------------------------------------------- layout
-ICONS = {
-    "health": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    "yard": '<path d="M4 20h16M7 20c0-5 1-9 5-12M12 20c0-4 2-7 6-9M9 20c-1-3-3-5-5-6"/>',
-    "puppies": '<circle cx="8" cy="5" r="1.8"/><circle cx="16" cy="5" r="1.8"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4-6 7 0 2 2 3 3.5 2.5 1-.3 1.7-.8 2.5-.8s1.5.5 2.5.8C16 21 18 20 18 18c0-3-3-7-6-7z"/>',
-    "gear": '<path d="M7 8h10l-1 12H8L7 8zM9 8a3 3 0 0 1 6 0"/>',
-    "services": '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',
-}
-
-
 def icon(slug):
-    return (f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
-            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[slug]}</svg>')
+    """The category's drawing (tools/make_scenes.py)."""
+    return f'<img class="spot" src="/assets/img/scene/spot-{slug}.svg" alt="" width="120" height="100">'
+
+
+def scene(name):
+    """Inline a scene so its lettering can use the site fonts."""
+    return (ROOT / "static" / "img" / "scene" / f"{name}.svg").read_text(encoding="utf-8").strip()
+
 
 
 PAW = ('<svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor">'
@@ -366,7 +368,7 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
 <meta name="theme-color" content="#2e6b4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE)}" href="/feed.xml">
-<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-next-plain-zero-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_VER}">
@@ -409,11 +411,19 @@ def page(path, title, description, main, *, og_type="website", jsonld=None, noin
     return doc
 
 
-CARD_ART_DEFAULT = {"Health": "bowl", "Yard": "lawn", "Puppies": "pads", "Gear": "bags", "Services": "scooper"}
+CARD_ART_DEFAULT = {"Health": "poop-lens", "Yard": "lawn", "Puppies": "puppy", "Gear": "bags", "Services": "truck"}
 CARD_ART_OVERRIDE = {  # where the first product link isn't the best picture of the topic
-    "pooper-scooper-service-cost": "scooper", "how-to-start-a-pooper-scooper-business": "scooper",
-    "questions-to-ask-a-pooper-scooper-company": "scooper", "pooper-scooper-service-vs-diy": "jaw-scooper",
-    "how-to-dispose-of-dog-poop": "trash-can", "dog-poop-color-chart": "bowl", "best-dog-food-for-sensitive-stomachs": "food-bag",
+    "pooper-scooper-service-cost": "price-tag", "how-to-start-a-pooper-scooper-business": "truck",
+    "questions-to-ask-a-pooper-scooper-company": "truck", "pooper-scooper-service-vs-diy": "jaw-scooper",
+    "how-to-dispose-of-dog-poop": "trash-can", "dog-poop-color-chart": "poop-lens",
+    "mucus-in-dog-poop": "poop-lens", "blood-in-dog-poop": "poop-lens", "worms-in-dog-poop": "poop-lens",
+    "white-specks-in-dog-poop": "poop-lens", "why-do-dogs-eat-poop": "pile", "dog-diarrhea": "pile",
+    "how-often-to-pick-up-dog-poop": "pile", "is-dog-poop-bad-for-grass": "pile",
+    "best-dog-doors": "dog-door", "dog-poop-laws": "law-sign", "giardia-in-dogs": "germ", "can-you-get-sick-from-dog-poop": "germ",
+    "potty-trained-dog-having-accidents": "puddle", "dog-incontinence": "puddle", "dog-poop-in-snow-winter-cleanup": "snow",
+    "best-training-treats-for-potty-training": "treats", "best-dog-food-for-firm-stools": "food-bag", "why-is-my-dog-scooting": "dog",
+    "best-itch-relief-for-dogs": "shampoo", "best-indoor-dog-potty": "potty", "dog-allergies": "dog",
+    "how-to-potty-train-a-puppy": "puppy", "how-often-do-puppies-poop": "puppy", "why-is-my-puppy-pooping-so-much": "puppy", "best-dog-food-for-sensitive-stomachs": "food-bag",
 }
 AFF_KEY_RE = re.compile(r"\{\{aff:([^}]+)\}\}")
 
@@ -435,6 +445,16 @@ def card_thumb(art, cat_slug):
         return ""
     return (f'<span class="card-thumb thumb-{cat_slug}" aria-hidden="true">'
             f'<img src="/assets/img/products/{art}.svg" alt="" loading="lazy" width="96" height="96"></span>')
+
+
+def head_art(art):
+    return (f'<img class="head-art" src="/assets/img/products/{art}.svg" alt="" width="200" height="200">' if art else "")
+
+
+def band(title, lede, tint, art):
+    """The tinted header strip used on index and standalone pages."""
+    return (f'<header class="article-head head-{tint}{"" if art else " no-art"}">{head_art(art)}<div class="head-text"><h1>{esc(title)}</h1>'
+            + (f'<p class="lede">{esc(lede)}</p>' if lede else "") + '</div></header>')
 
 
 def card(g):
@@ -465,26 +485,29 @@ def build_home(guides):
         for n, s, d in CATEGORIES)
     featured = next((g for g in guides if g["slug"] == "dog-poop-color-chart"), guides[0] if guides else None)
     feat_html = ""
+    pile = lambda c, hi, name: (f'<span><svg viewBox="-54 -72 108 78" aria-hidden="true">'
+                                f'<path d="M-36 0 C-48 -2 -46 -22 -30 -22 C-38 -36 -22 -42 -14 -40 C-20 -54 0 -54 4 -66 '
+                                f'C14 -60 18 -48 12 -40 C26 -42 34 -32 28 -22 C46 -22 48 -2 36 0 Z" fill="{c}" stroke="#1f2a24" '
+                                f'stroke-width="3.5" stroke-linejoin="round"/><path d="M-26 -11 C-16 -7 2 -7 12 -11 M-15 -30 C-8 -27 2 -27 9 -31" '
+                                f'fill="none" stroke="{hi}" stroke-width="4" stroke-linecap="round"/></svg>{name}</span>')
+    piles = "".join(pile(*x) for x in (("#7a5232", "#a87a52", "Normal"), ("#2a2421", "#5a504b", "Black"), ("#b8322a", "#df7b70", "Red"),
+                                       ("#d9a53f", "#f3d58c", "Yellow"), ("#4f7a3a", "#86ad70", "Green"), ("#9a9a92", "#c9c9c2", "Grey")))
     if featured:
         feat_html = f"""<section class="wrap feature">
-  <div><span class="eyebrow">Most useful page on the site</span>
-  <h2>{esc(featured['title'])}</h2><p>{esc(featured['summary'])}</p>
+  <div><h2>{esc(featured['title'])}</h2><p>{esc(featured['summary'])}</p>
   <a class="btn" href="/guides/{featured['slug']}/">Read the guide</a></div>
-  <div class="swatches" aria-hidden="true">
-    <span style="--c:#6b4a2b">Normal</span><span style="--c:#1f1a17">Black</span><span style="--c:#b8322a">Red</span>
-    <span style="--c:#d9a53f">Yellow</span><span style="--c:#4f7a3a">Green</span><span style="--c:#9a9a92">Grey</span>
-  </div>
+  <div class="swatches" aria-hidden="true">{piles}</div>
 </section>"""
     cards = "".join(card(g) for g in guides[:6])
     main = f"""<section class="hero">
   <div class="wrap hero-inner">
     <div>
-      <h1>The no-nonsense guide to dog poop.</h1>
+      <h1>The <span class="nobr">no-nonsense</span> guide to dog poop.</h1>
       <p class="lede">What it says about your dog's health, how to keep your yard clean, and the gear and services that make the job easier.</p>
       <div class="actions"><a class="btn" href="/guides/dog-poop-color-chart/">Check the poop color chart</a>
       <a class="btn btn-ghost" href="/guides/">Browse all guides</a></div>
     </div>
-    <div class="hero-art" aria-hidden="true">{LOGO}</div>
+    <div class="hero-art">{scene("hero")}</div>
   </div>
 </section>
 <section class="wrap tiles">{tiles}</section>
@@ -513,8 +536,7 @@ def build_guides_index(guides):
         inner = "".join(card(g) for g in items) or '<p class="muted">New guides coming soon.</p>'
         sections.append(f'<section class="cat" id="{s}"><div class="cat-head">{icon(s)}<div><h2>{name}</h2>'
                         f'<p class="muted">{esc(desc)}</p></div></div><div class="cards">{inner}</div></section>')
-    main = f"""<div class="wrap page-head"><h1>All guides</h1>
-<p class="lede">{len(guides)} guides on dog health, yard cleanup, puppies, gear and services.</p></div>
+    main = f"""<div class="wrap page-head">{band("All guides", f"{len(guides)} guides on dog health, yard cleanup, puppies, gear and services.", "yard", "dog")}</div>
 <div class="wrap">{''.join(sections)}</div>"""
     write("/guides/", page("/guides/", "All guides", "Every Doody Paws guide: dog poop health, yard cleanup, "
                            "disposal, bags, scoopers and pooper scooper services.", main))
@@ -524,7 +546,8 @@ def quote_cta(g=None):
     if not CFG.get("contact_email") or (g and g["category"] not in ("Yard", "Services")):
         return ""
     return """<section class="wrap quote-cta">
-  <div><h2>Rather not scoop it yourself?</h2>
+  <img class="cta-art" src="/assets/img/scene/cta.svg" alt="" width="260" height="172" loading="lazy">
+  <div class="cta-text"><h2>Rather not scoop it yourself?</h2>
   <p>Tell us your ZIP code and we'll pass your request to local pooper scooper services for a free, no-obligation quote.</p></div>
   <a class="btn" href="/quote/">Find a scooper near me</a>
 </section>"""
@@ -579,10 +602,10 @@ def build_guide(g, guides, links):
     updated = "" if g["updated"] == g["date"] else f' &middot; Updated {fmt_date(g["updated"])}'
     main = f"""<article class="wrap article">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <a href="/guides/#{s}">{g['category']}</a></nav>
-  <header class="article-head">
-    <span class="tag tag-{s}">{g['category']}</span>
+  <header class="article-head head-{s}">
+    {head_art(g.get("art"))}<div class="head-text">
     <h1>{esc(g['title'])}</h1>
-    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(g['date'])}{updated} &middot; {g['reading_minutes']} min read</p>
+    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(g['date'])}{updated} &middot; {g['reading_minutes']} min read</p></div>
   </header>
   <div class="article-grid">
     <div class="prose">{body}</div>
@@ -632,7 +655,7 @@ def load_cities():
 
 
 def city_card(c):
-    return (f'<a class="card" href="{CITY_BASE}{c["slug"]}/">{card_thumb("scooper", "services")}'
+    return (f'<a class="card" href="{CITY_BASE}{c["slug"]}/">{card_thumb("truck", "services")}'
             f'<span class="tag tag-services">{esc(c["state"])}</span>'
             f'<h3>{esc(c["city"])}</h3><p>{esc(c["summary"])}</p></a>')
 
@@ -647,10 +670,10 @@ def build_city(c, cities, guides, links):
     path = f"{CITY_BASE}{c['slug']}/"
     main = f"""<article class="wrap article">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{CITY_BASE}">Scooper services by city</a> / {esc(c['city'])}</nav>
-  <header class="article-head">
-    <span class="tag tag-services">Services</span>
+  <header class="article-head head-services">
+    {head_art("truck")}<div class="head-text">
     <h1>{esc(c['title'])}</h1>
-    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(c['date'])}{updated}</p>
+    <p class="article-meta">By the Doody Paws team &middot; {fmt_date(c['date'])}{updated}</p></div>
   </header>
   <div class="article-grid">
     <div class="prose">{body}</div>
@@ -675,13 +698,16 @@ def build_city(c, cities, guides, links):
 def build_city_hub(cities):
     if not cities:
         return
-    main = f"""<div class="wrap page-head"><h1>Pooper scooper services by city</h1>
-<p class="lede">Local prices, the services we found in public listings, and each city's own dog-waste rules. We don't rank or endorse any company.</p></div>
+    main = f"""<div class="wrap page-head">{band("Pooper scooper services by city", "Local prices, the services we found in public listings, and each city's own dog-waste rules. We don't rank or endorse any company.", "services", "truck")}</div>
 <div class="wrap"><div class="cards">{''.join(city_card(c) for c in cities)}</div>
 <p class="muted">Don't see your city? <a href="/quote/">Request a quote</a> or read <a href="/guides/pooper-scooper-service-cost/">what pooper scooper services cost</a>.</p></div>
 {quote_cta()}"""
     write(CITY_BASE, page(CITY_BASE, "Pooper scooper services by city",
                           "Pooper scooper services, local prices and dog-waste rules in major U.S. cities.", main))
+
+
+PAGE_ART = {"about": (None, "yard", "lost"), "quote": ("truck", "services", "cta"), "quote-thanks": ("truck", "services", "cta"),
+            "privacy": (None, "yard", None), "affiliate-disclosure": ("price-tag", "gear", None)}
 
 
 def build_pages():
@@ -702,7 +728,10 @@ def build_pages():
             continue
         if p.get("ga_event") and CFG.get("ga4_id"):
             body += f"<script>if(window.gtag)gtag('event','{esc(p['ga_event'])}',{{form:'quote'}});</script>"
-        main = f'<article class="wrap article narrow"><h1>{esc(p["title"])}</h1><div class="prose">{body}</div></article>'
+        art, tint, aside = PAGE_ART.get(p["slug"], (None, "yard", None))
+        side = f'<aside class="side-art"><img src="/assets/img/scene/{aside}.svg" alt="" width="420" height="290"></aside>' if aside else ""
+        main = (f'<article class="wrap article">{band(p["title"], "", tint, art)}'
+                f'<div class="article-grid"><div class="prose">{body}</div>{side}</div></article>')
         write(f"/{p['slug']}/", page(f"/{p['slug']}/", p["title"], p["description"], main,
                                      noindex=bool(p.get("noindex"))))
 
@@ -758,7 +787,7 @@ def build_extras(guides, cities=(), deals=False):
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(SITE)}</title>'
         f"<link>{BASE_URL}/</link><description>{esc(CFG['tagline'])}</description>{items}</channel></rss>",
         encoding="utf-8")
-    main = """<div class="wrap page-head narrow"><h1>That page went missing.</h1>
+    main = """<div class="wrap page-head narrow"><img src="/assets/img/scene/lost.svg" alt="" width="420" height="290"><h1>That page went missing.</h1>
 <p class="lede">Probably buried in the backyard. Try one of these instead:</p>
 <p><a class="btn" href="/guides/">Browse all guides</a> <a class="btn btn-ghost" href="/">Go home</a></p></div>"""
     (OUT / "404.html").write_text(page("/404.html", "Page not found", "Page not found.", main, noindex=True),

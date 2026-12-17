@@ -217,7 +217,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, body in ART.items():
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">'
-               f'<rect width="200" height="200" rx="24" fill="{SAND}"/>{body}</svg>\n')
+               f'{body}</svg>\n')  # no background: the page supplies the tint
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
     print(f"wrote {len(ART)} illustrations to {OUT}")
 
