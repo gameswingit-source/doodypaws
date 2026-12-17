@@ -23,7 +23,7 @@
 <link rel="preload" href="/assets/fonts/atkinson-next-plain-zero-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=29f4da40">
+<link rel="stylesheet" href="/assets/style.css?v=9dd2ffd4">
 <meta name="msvalidate.01" content="5BD624391CA87369359E4E7D42AE74F4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-52GNV7THRK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-52GNV7THRK');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(a){gtag('event','affiliate_click',{link_url:a.href,link_text:a.textContent.trim().slice(0,80)});}});</script>
@@ -73,11 +73,42 @@
   <label class="check"><input type="checkbox" name="consent" value="Yes" required> Share my request with up to 3 local pooper scooper services so they can contact me with quotes.</label>
   <p class="fine-print">Services may pay Doody Paws a small fee for each request, which keeps this free for you. We don't share your details with anyone else or add you to a mailing list. See our <a href="/privacy/">privacy policy</a>.</p>
   <button type="submit" class="btn">Get my quotes</button>
+  <p class="send-status" role="status" aria-live="polite"></p>
 </form>
+<script>
+(function () {
+  var form = document.querySelector(".quote-form"), btn = form.querySelector("button"), status = form.querySelector(".send-status");
+  var label = btn.textContent, timers = [];
+  function reset() { timers.forEach(clearTimeout); timers = []; btn.disabled = false; btn.textContent = label; status.textContent = ""; }
+  function mailLink() {
+    var lines = [];
+    [["name", "Name"], ["email", "Email"], ["zip", "ZIP code"], ["phone", "Phone"], ["dogs", "Dogs"], ["frequency", "How often"], ["yard", "Yard size"], ["notes", "Notes"]].forEach(function (f) {
+      var v = form.elements[f[0]].value; if (v) lines.push(f[1] + ": " + v);
+    });
+    lines.push("OK to share with up to 3 local pooper scooper services: Yes");
+    var a = document.createElement("a");
+    a.href = "mailto:hello@doodypaws.com?subject=" + encodeURIComponent("Quote request") + "&body=" + encodeURIComponent(lines.join("\r\n"));
+    a.textContent = "email us your request";
+    return a;
+  }
+  form.addEventListener("submit", function () {
+    btn.disabled = true; btn.textContent = "Sending\u2026";
+    status.textContent = "Sending your request. This can take up to a minute, so please keep this page open.";
+    timers.push(setTimeout(function () {
+      status.textContent = "Still sending. Our form service is slow right now. You can keep waiting, or ";
+      status.appendChild(mailLink()); status.appendChild(document.createTextNode(" instead. Your details are already filled in."));
+    }, 20000));
+    timers.push(setTimeout(function () {
+      btn.disabled = false; btn.textContent = "Try again";
+    }, 75000));
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
+})();
+</script>
 
 <h2>What happens next</h2>
 <ol>
-<li>After you press the button you may be asked to tick a quick "I'm not a robot" box. Our form service uses it to block spam.</li>
+<li>Sending can take up to a minute. After you press the button you may be asked to tick a quick "I'm not a robot" box. Our form service uses it to block spam.</li>
 <li>You get an email confirming we received your request.</li>
 <li>We send your request to services that cover your ZIP code. They contact you directly, usually within a few business days.</li>
 <li>If we can't find a service near you, we email you to say so.</li>
