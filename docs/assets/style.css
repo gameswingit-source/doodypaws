@@ -396,6 +396,6 @@ table.picks td:last-child { text-align: right; width: 1%; }
 }
 @media (min-width: 641px) { .page-head .article-head { min-height: 196px; } }
 @media (min-width: 641px) { .gear:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.quote-form button[disabled] { opacity: .7; cursor: progress; }
-.send-status { margin: 12px 0 0; }
-.send-status:empty { display: none; }
+.send-help { margin-top: 18px; padding: 18px 20px; background: var(--sand); border-radius: 12px; }
+.send-help p { margin: 0 0 10px; }
+.send-help .btn { margin-top: 12px; }

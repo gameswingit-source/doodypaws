@@ -2,13 +2,7 @@
 <p class="lede">Tired of scooping? Tell us where you are and what you need. We pass your request to pooper scooper services that cover your ZIP code, and they contact you directly with a quote. It's free and there's no obligation.</p>
 <p>Want to compare first? See <a href="/pooper-scooper-services/">local prices and services by city</a>.</p>
 
-<form class="quote-form" action="https://formsubmit.co/{{contact_email}}" method="POST">
-  <input type="hidden" name="_subject" value="New quote request from doodypaws.com">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="{{base_url}}/quote-thanks/">
-  <input type="hidden" name="_autoresponse" value="Thanks for your request on Doody Paws. We'll pass it to pooper scooper services that cover your ZIP code, and they'll contact you directly with a quote. If we can't find one near you, we'll email you to say so. Reply to this email if you have questions.">
-  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
+<form class="quote-form" action="mailto:{{contact_email}}?subject=Quote%20request" method="POST" enctype="text/plain">
   <div class="field-row">
     <label>Your name<input type="text" name="name" required autocomplete="name" maxlength="80"></label>
     <label>Email<input type="email" name="email" required autocomplete="email" maxlength="120"></label>
@@ -31,44 +25,39 @@
   <label><span>Anything else? <span class="opt">(optional)</span></span><textarea name="notes" rows="3" maxlength="1000" placeholder="Gate code, timing, a dog who's shy with strangers…"></textarea></label>
   <label class="check"><input type="checkbox" name="consent" value="Yes" required> Share my request with up to 3 local pooper scooper services so they can contact me with quotes.</label>
   <p class="fine-print">Services may pay Doody Paws a small fee for each request, which keeps this free for you. We don't share your details with anyone else or add you to a mailing list. See our <a href="/privacy/">privacy policy</a>.</p>
-  <button type="submit" class="btn">Get my quotes</button>
-  <p class="send-status" role="status" aria-live="polite"></p>
+  <button type="submit" class="btn">Email my request</button>
+  <p class="fine-print">This opens your email app with your request filled in. Press Send there to finish.</p>
+  <div class="send-help" role="status" aria-live="polite" hidden>
+    <p><strong>One more step: press Send in your email app.</strong> We only get your request once you send it.</p>
+    <p>Email app didn't open? Copy your request and send it to <strong>{{contact_email}}</strong>.</p>
+    <textarea class="send-text" rows="8" readonly aria-label="Your request"></textarea>
+    <button type="button" class="btn btn-ghost send-copy">Copy my request</button>
+  </div>
 </form>
 <script>
 (function () {
-  var form = document.querySelector(".quote-form"), btn = form.querySelector("button"), status = form.querySelector(".send-status");
-  var label = btn.textContent, timers = [];
-  function reset() { timers.forEach(clearTimeout); timers = []; btn.disabled = false; btn.textContent = label; status.textContent = ""; }
-  function mailLink() {
+  var form = document.querySelector(".quote-form"), help = form.querySelector(".send-help"), box = form.querySelector(".send-text"), copy = form.querySelector(".send-copy");
+  var fields = [["name", "Name"], ["email", "Email"], ["zip", "ZIP code"], ["phone", "Phone"], ["dogs", "Dogs"], ["frequency", "How often"], ["yard", "Yard size"], ["notes", "Notes"]];
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
     var lines = [];
-    [["name", "Name"], ["email", "Email"], ["zip", "ZIP code"], ["phone", "Phone"], ["dogs", "Dogs"], ["frequency", "How often"], ["yard", "Yard size"], ["notes", "Notes"]].forEach(function (f) {
-      var v = form.elements[f[0]].value; if (v) lines.push(f[1] + ": " + v);
-    });
+    fields.forEach(function (f) { var v = form.elements[f[0]].value.trim(); if (v) lines.push(f[1] + ": " + v); });
     lines.push("OK to share with up to 3 local pooper scooper services: Yes");
-    var a = document.createElement("a");
-    a.href = "mailto:{{contact_email}}?subject=" + encodeURIComponent("Quote request") + "&body=" + encodeURIComponent(lines.join("\r\n"));
-    a.textContent = "email us your request";
-    return a;
-  }
-  form.addEventListener("submit", function () {
-    btn.disabled = true; btn.textContent = "Sending\u2026";
-    status.textContent = "Sending your request. This can take up to a minute, so please keep this page open.";
-    timers.push(setTimeout(function () {
-      status.textContent = "Still sending. Our form service is slow right now. You can keep waiting, or ";
-      status.appendChild(mailLink()); status.appendChild(document.createTextNode(" instead. Your details are already filled in."));
-    }, 20000));
-    timers.push(setTimeout(function () {
-      btn.disabled = false; btn.textContent = "Try again";
-    }, 75000));
+    box.value = lines.join("\n"); help.hidden = false; copy.textContent = "Copy my request";
+    if (window.gtag) gtag("event", "quote_email_opened", { form: "quote" });
+    window.location.href = "mailto:{{contact_email}}?subject=" + encodeURIComponent("Quote request") + "&body=" + encodeURIComponent(lines.join("\r\n"));
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
+  copy.addEventListener("click", function () {
+    function done() { copy.textContent = "Copied"; }
+    function old() { box.select(); if (document.execCommand("copy")) done(); }
+    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(done, old); else old();
+  });
 })();
 </script>
 
 <h2>What happens next</h2>
 <ol>
-<li>Sending can take up to a minute. After you press the button you may be asked to tick a quick "I'm not a robot" box. Our form service uses it to block spam.</li>
-<li>You get an email confirming we received your request.</li>
+<li>Press the button, then press Send in your email app.</li>
 <li>We send your request to services that cover your ZIP code. They contact you directly, usually within a few business days.</li>
 <li>If we can't find a service near you, we email you to say so.</li>
 </ol>
