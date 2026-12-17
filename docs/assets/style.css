@@ -316,3 +316,16 @@ table.picks td:last-child { text-align: right; width: 1%; }
 /* FAQ: light dividers between questions */
 :is(#faq, #frequently-asked-questions) ~ h3 { padding-top: 1.1em; margin-top: 1.1em; border-top: 1px solid var(--line); }
 :is(#faq, #frequently-asked-questions) + h3 { border-top: 0; padding-top: 0; }
+
+/* Phones: keep wide tables inside the screen, and stack quick-picks rows so the button is always visible */
+.article-grid > *, .prose { min-width: 0; }
+@media (max-width: 640px) {
+  table.picks, table.picks tbody { display: block; }
+  table.picks thead { display: none; }
+  table.picks tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px; border-bottom: 1px solid var(--line); }
+  table.picks tr:last-child { border-bottom: 0; }
+  .prose table.picks td { display: block; grid-column: 1; padding: 0; border: 0; }
+  .prose table.picks td:first-child { font-weight: 700; }
+  .prose table.picks td:not(:first-child):not(:last-child) { font-size: .9rem; color: var(--muted); }
+  .prose table.picks td:last-child { grid-column: 2; grid-row: 1 / span 6; align-self: center; width: auto; }
+}
