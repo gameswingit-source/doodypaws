@@ -2,6 +2,9 @@
 import re
 
 RULES = [
+    ("treats", r"training (treats|rewards|dog treats)|puppy naturals|trainers|blue bits"),
+    ("comb", r"flea comb"),
+    ("cup", r"measuring cup"),
     ("sachets", r"fortiflora"),
     ("spot-cleaner", r"little green|spotclean|cleanslate|portable spot cleaner|carpet cleaner"),
     ("handle-bags", r"handle bags|hand armor"),

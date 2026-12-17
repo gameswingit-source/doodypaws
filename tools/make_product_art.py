@@ -209,6 +209,7 @@ MAIN_LABEL = {
     "cone": "recovery cone", "flea": "flea and tick treatment", "muzzle": "basket muzzle", "bowl": "slow feeder bowl",
     "litter-box": "covered litter box", "bells": "potty bells", "fountain": "pet water fountain",
     "trimmer": "pet trimmer", "lawn": "lawn repair seed", "rug": "runner rug", "balm": "tin of paw balm",
+    "treats": "tub of small dog treats", "comb": "flea comb", "cup": "measuring cup of kibble",
     "sachets": "box of probiotic packets", "spot-cleaner": "portable carpet spot cleaner",
 }
 

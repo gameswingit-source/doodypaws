@@ -157,6 +157,8 @@ def drawings():
         "price-tag": full(f'<path d="M34 92 L92 34 H158 V100 L100 160 C94 166 88 166 82 160 L34 112 C28 106 28 98 34 92 Z" fill="{A}" {S}/><circle cx="136" cy="58" r="9" fill="{W}" {S}/>' + pawp(92, 106, 2.1, GD)),
         "treats": full(f'<path d="M50 62 H150 L142 168 H58 Z" fill="{G}" {S}/><path d="M46 46 H154 V68 H46 Z" fill="{GD}" {S}/><rect x="66" y="92" width="68" height="50" rx="8" fill="{W}" {S}/>' + bone(100, 117, .52, -12) + bone(46, 162, .56, 18) + bone(156, 168, .5, -20)),
         "dog": full(at(98, 182, .72, dog())),
+        "comb": full(f'<path d="{" ".join(f"M{x} 100 V152" for x in range(48, 157, 12))}" {S3}/><path d="M36 62 H164 C170 62 172 66 172 72 V92 C172 98 170 102 164 102 H36 C30 102 28 98 28 92 V72 C28 66 30 62 36 62 Z" fill="{G}" {S}/><path d="M48 76 H152" stroke="{GS}" stroke-width="5" stroke-linecap="round"/>'),
+        "cup": full(f'<path d="M118 84 H176 C184 84 184 100 176 100 H118" fill="{A}" {S}/><path d="M30 70 H126 L116 146 C115 152 112 154 106 154 H50 C44 154 41 152 40 146 Z" fill="{G}" {S}/><path d="M26 62 H130 V78 H26 Z" fill="{GD}" {S}/><path d="M92 98 H108 M90 114 H106 M88 130 H104" stroke="{W}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="54" r="8" fill="#a8713c" {S3}/><circle cx="72" cy="50" r="9" fill="#a8713c" {S3}/><circle cx="94" cy="52" r="8" fill="#a8713c" {S3}/>'),
     }
     return {**extra, "poop-lens": wrap(inner["spot-health"]), "puppy": wrap(inner["spot-puppies"]), "truck": wrap(inner["spot-services"]),
             "pile": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">{at(100, 168, 1.35, poop() + flies())}</svg>\n'}
